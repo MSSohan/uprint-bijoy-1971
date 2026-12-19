@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#006a4e">
+<meta name="description" content="১৬ ডিসেম্বর মহান বিজয় দিবস — কোড 161971 দিন, প্রিন্টার থেকে ফুল-ট্রে A4 স্মৃতি বের হোক, ভিডিও নামান। Uprint-এর সাথে প্রতিটি স্মৃতি চিরসবুজ।">
+<title>Uprint • মহান বিজয় দিবস — ১৬ ডিসেম্বর</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='14' rx='3' fill='%23f7941d'/%3E%3Crect x='9' y='3' width='14' height='7' fill='%23fff' stroke='%23e07b00'/%3E%3Crect x='9' y='19' width='14' height='10' fill='%23fff' stroke='%23e07b00'/%3E%3Ccircle cx='25' cy='13' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@700;900&family=Kanit:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#006a4e; --green-2:#0a8f5f; --green-deep:#04382a; --green-ink:#0e4634;
+  --red:#e0273a; --red-2:#c81e30; --red-deep:#a3121f;
+  --orange:#f7941d; --orange-ink:#e07b00;
+  --paper:#f4f0e6; --card:#fdfaf2; --line:#d9d2bf; --line-2:#c9c2ae;
+  --ink:#1c2a24; --ink-2:#4c5a52; --ink-3:#6b7a70;
+  --ok:#1f9d55; --warn:#e79b00; --danger:#c81e30; --info:#1673c7;
+  --head-h:60px; --stageW:560px; --reserve:170px;
+  --shadow:0 24px 60px rgba(6,40,28,.22);
+  --serif:"Noto Serif Bengali",serif; --ui:"Hind Siliguri","Noto Sans Bengali",sans-serif; --brand:"Kanit",var(--ui);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--ui);color:var(--ink);background:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#efe9da;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--green),var(--green-2));border-radius:8px;border:2px solid #efe9da}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--red-2),var(--red))}
+*{scrollbar-width:thin;scrollbar-color:var(--green) #efe9da}
+button,select{font-family:var(--ui);cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed var(--green);outline-offset:2px}
+a{color:var(--green)}
+svg{display:block}
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;display:block;z-index:0}
+.grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+#topbar{position:fixed;top:0;left:0;right:0;height:var(--head-h);z-index:40;display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+  background:linear-gradient(180deg,rgba(244,240,230,.95),rgba(244,240,230,.75) 70%,rgba(244,240,230,0));pointer-events:none}
+#topbar>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;animation:rise .7s .05s both}
+.logo .wordmark{font-family:var(--brand);font-style:italic;font-weight:800;font-size:23px;letter-spacing:1.5px;color:var(--orange-ink);line-height:1;transform:skewX(-4deg)}
+.logo .tag{font-size:10.5px;font-weight:600;color:var(--green);letter-spacing:.4px;margin-top:2px}
+.top-right{display:flex;align-items:center;gap:10px}
+.badge{position:relative;width:182px;height:60px;transform:rotate(-2deg);animation:rise .7s .15s both;flex:none}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
+.badge .b-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;line-height:1.15;padding-top:2px}
+.badge .b1{font-family:var(--serif);font-weight:900;font-size:18px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.badge .b2{font-weight:700;font-size:12px;letter-spacing:.3px;margin-top:8px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.chip{display:inline-flex;align-items:center;gap:7px;height:37px;padding:0 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  color:var(--ink);font-weight:600;font-size:13px;box-shadow:0 3px 10px rgba(6,40,28,.10);transition:transform .15s,box-shadow .15s;user-select:none}
+.chip:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(6,40,28,.16)}
+.chip:active{transform:scale(.97)}
+.chip.icon-only{width:37px;padding:0;justify-content:center}
+#soundBtn{animation:rise .7s .3s both}
+#soundBtn .off{display:none}
+#soundBtn.muted .on{display:none}
+#soundBtn.muted .off{display:block}
+#soundBtn.muted{color:var(--ink-3)}
+#introWrap{position:fixed;top:0;bottom:0;left:50%;width:var(--stageW);max-width:100vw;transform:translateX(-50%);z-index:20;
+  display:flex;flex-direction:column;align-items:center;padding:calc(var(--head-h) + 6px) 14px var(--reserve);
+  pointer-events:none;transition:opacity .45s,transform .45s}
+.headline{text-align:center;flex:none;pointer-events:none;width:100%}
+.headline .h1a{font-family:var(--serif);font-weight:900;color:var(--green);font-size:clamp(25px,3.4vw,40px);line-height:1.2;animation:rise .7s .22s both;position:relative;display:inline-block;padding:0 28px}
+.headline .h1a::before,.headline .h1a::after{content:"";position:absolute;top:52%;width:20px;height:3px;background:var(--green);border-radius:2px;opacity:.8}
+.headline .h1a::before{left:0}.headline .h1a::after{right:0}
+.headline .h1b{font-family:var(--serif);font-weight:900;font-size:clamp(21px,2.9vw,34px);line-height:1.25;
+  background:linear-gradient(100deg,var(--red) 20%,var(--red-deep) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .7s .36s both}
+.headline .sub{margin-top:5px;color:var(--green-ink);font-weight:600;font-size:clamp(12.5px,1.3vw,15.5px);line-height:1.5;animation:rise .7s .5s both}
+.headline .sub b{color:var(--orange-ink)}
+.steps{display:flex;gap:7px;justify-content:center;margin-top:8px;flex-wrap:wrap;animation:rise .7s .6s both}
+.steps span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--green-ink);background:rgba(255,255,255,.72);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.steps i{font-style:normal;color:var(--red-2);font-weight:700}
+.cardZone{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding-top:12px}
+.card{pointer-events:auto;width:100%;max-width:452px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(180deg,rgba(253,250,242,.98),rgba(250,246,236,.97));border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:16px 20px 18px;position:relative;animation:rise .8s .7s both;backdrop-filter:blur(6px)}
+.card::before{content:"";position:absolute;top:0;left:22px;right:22px;height:4px;border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,var(--green) 0 55%,var(--red) 55% 82%,var(--orange) 82% 100%)}
+.card.launch{transform:scale(.94) translateY(14px);opacity:0;transition:all .5s cubic-bezier(.5,0,.8,.4)}
+.card.shake{animation:shakeX .5s}
+@keyframes shakeX{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-7px)}60%{transform:translateX(6px)}75%{transform:translateX(-4px)}90%{transform:translateX(2px)}}
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;letter-spacing:2px;color:var(--orange-ink);text-transform:uppercase}
+.card .title{font-family:var(--serif);font-weight:900;font-size:23px;color:var(--green-deep);margin-top:4px}
+.card .csub{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+#otpBoxes{display:flex;gap:7px;justify-content:center;margin:12px 0 9px}
+.box{width:46px;height:52px;flex:none;border-radius:12px;border:2px solid var(--line-2);background:#fff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:27px;color:var(--green-deep);position:relative;transition:border-color .2s,box-shadow .2s,background .2s,transform .2s;cursor:text}
+.box.filled{border-color:var(--green);background:#f2faf5}
+.box.active{border-color:var(--green-2);box-shadow:0 0 0 4px rgba(10,143,95,.15)}
+.box.active::after{content:"";position:absolute;width:2px;height:24px;background:var(--green);animation:caret 1s steps(2) infinite}
+.box.bad{border-color:var(--danger);background:#fdf1f2;color:var(--danger)}
+.box.ok{border-color:var(--ok);background:#eafaf0;color:var(--ok);transform:translateY(-4px)}
+@keyframes caret{50%{opacity:0}}
+.sr-input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;left:50%;top:120px}
+.hintRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.hint{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--green-deep);background:#e9f4ec;border:1px dashed #b7d4c2;border-radius:9px;padding:5px 9px;line-height:1.4}
+.hint b{color:var(--red-2);letter-spacing:1px}
+.linkBtn{font-size:12px;font-weight:700;color:var(--info);display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border-radius:8px;transition:background .2s}
+.linkBtn:hover{background:#e8f1fb}
+#keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.key{height:44px;border-radius:12px;background:linear-gradient(180deg,#fbf7ec,#f1ecdd);border:1px solid var(--line);
+  box-shadow:0 2px 0 var(--line-2),inset 0 1px 0 #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .08s,background .15s,box-shadow .08s;user-select:none}
+.key:active{transform:translateY(2px);box-shadow:0 0 0 var(--line-2),inset 0 1px 0 #fff;background:#e7f2ea}
+.key .kb{font-weight:700;font-size:19px;color:var(--ink);line-height:1}
+.key .kl{font-size:9px;font-weight:600;color:var(--ink-3);letter-spacing:.5px;margin-top:1px}
+.key.fn{background:linear-gradient(180deg,#f6efe2,#eee5d2)}
+.key.fn .kb{font-size:12.5px;color:var(--red-2);display:flex;align-items:center;gap:5px}
+.status{min-height:21px;margin-top:8px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink-2)}
+.status.err{color:var(--danger)}
+.status.ok{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;border-radius:14px;transition:transform .15s,box-shadow .2s,filter .2s;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn-green{background:linear-gradient(135deg,var(--green) 10%,var(--green-2) 60%,#00875f);color:#fff;box-shadow:0 10px 24px rgba(0,106,78,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-green:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-green:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+#unlockBtn{width:100%;height:48px;font-size:16px;margin-top:6px}
+#hudWrap{position:fixed;top:calc(var(--head-h) + 8px);left:50%;transform:translateX(-50%);z-index:25;width:min(520px,calc(var(--stageW) - 20px),94vw);transition:opacity .4s,transform .4s}
+.hud{background:rgba(253,250,242,.95);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:9px 14px 10px;backdrop-filter:blur(5px)}
+.hud .row1{display:flex;align-items:center;gap:9px}
+.pdot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex:none;animation:pdot 1s infinite}
+@keyframes pdot{50%{opacity:.35;transform:scale(.8)}}
+#hudStatus{font-weight:700;font-size:13px;color:var(--green-deep);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hudPct{font-family:var(--brand);font-style:italic;font-weight:800;font-size:17px;color:var(--red-2);font-variant-numeric:tabular-nums}
+.hudChip{height:27px;padding:0 10px;font-size:11.5px;border-radius:999px;background:#f1ecdd;border:1px solid var(--line);font-weight:700;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;transition:background .2s,transform .1s}
+.hudChip:hover{background:#e7e1cf}
+.hudChip:active{transform:scale(.95)}
+.track{height:8px;border-radius:999px;background:#e9e2cf;margin-top:8px;overflow:hidden;border:1px solid #ddd5c0}
+.fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--green-2) 55%,var(--orange) 82%,var(--red));position:relative;transition:width .12s linear}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:200% 100%;animation:sheen 1.4s linear infinite;border-radius:999px}
+@keyframes sheen{0%{background-position:180% 0}100%{background-position:-80% 0}}
+#hudMeta{margin-top:5px;font-size:10.5px;color:var(--ink-3);font-weight:600;letter-spacing:.3px}
+body[data-state="reveal"] .hudChip,body[data-state="reveal"] .pdot{display:none}
+body[data-state="reveal"] .fill::after{animation:none;opacity:0}
+#finWrap{position:fixed;inset:0;z-index:25;pointer-events:none;transition:opacity .5s,transform .5s}
+.finTitle{position:absolute;top:calc(var(--head-h) + 6px);left:50%;transform:translateX(-50%);text-align:center;width:min(700px,94vw)}
+.finTitle .ft{font-family:var(--serif);font-weight:900;font-size:clamp(23px,3.4vw,38px);color:var(--green);line-height:1.25}
+.finTitle .ft em{font-style:normal;color:var(--red-2)}
+.finTitle .fs{margin-top:3px;font-size:clamp(12px,1.4vw,15px);font-weight:600;color:var(--ink-2);line-height:1.45}
+.finBottom{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(720px,96vw);display:flex;flex-direction:column;align-items:center;gap:6px}
+#backBtn{pointer-events:auto;font-size:12.5px;font-weight:700;color:var(--ink-3);padding:4px 10px;border-radius:8px;transition:color .2s,background .2s}
+#backBtn:hover{color:var(--green);background:rgba(255,255,255,.6)}
+.actions{pointer-events:auto;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;width:100%;max-height:126px;overflow-y:auto;padding:4px}
+.actions .btn{height:47px;padding:0 18px;font-size:14.5px}
+.btn-red{background:linear-gradient(135deg,var(--red) 5%,var(--red-2) 60%,var(--red-deep));color:#fff;box-shadow:0 10px 26px rgba(200,30,48,.38),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-red:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-paper{background:var(--card);border:1px solid var(--line);color:var(--green-deep);box-shadow:0 6px 16px rgba(6,40,28,.12)}
+.btn-paper:hover{background:#fff;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.55);border:1px dashed var(--line-2);color:var(--ink-2)}
+.btn-ghost:hover{background:#fff;color:var(--green)}
+#videoSize{font-size:11px;font-weight:600;opacity:.9;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:999px}
+#videoSize:empty{display:none}
+#vidHint{font-size:11.5px;font-weight:600;color:var(--ink-3);text-align:center}
+.sec-hide{opacity:0 !important;pointer-events:none !important}
+#hudWrap.sec-hide{transform:translateX(-50%) translateY(10px) scale(.985) !important}
+#introWrap.sec-hide{transform:translateX(-50%) translateY(12px) scale(.985) !important}
+#finWrap.sec-hide{transform:translateY(12px) !important}
+.sec-hide *{pointer-events:none !important}
+#expWrap{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(120% 120% at 50% 0%,rgba(4,56,42,.55),rgba(4,30,22,.78));backdrop-filter:blur(6px);transition:opacity .35s}
+.expCard{width:min(480px,94vw);max-height:92dvh;overflow-y:auto;background:linear-gradient(180deg,#fdfaf2,#f6f1e3);border:1px solid var(--line);
+  border-radius:22px;box-shadow:0 40px 90px rgba(0,0,0,.45);padding:22px 22px 20px;position:relative;animation:rise .45s both}
+.expCard::before{content:"";position:absolute;top:0;left:24px;right:24px;height:4px;border-radius:0 0 6px 6px;
+  background:linear-gradient(90deg,var(--green) 0 55%,var(--red) 55% 82%,var(--orange) 82% 100%)}
+.expHead{display:flex;align-items:center;gap:10px}
+.expHead .ic{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--red-deep));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 18px rgba(200,30,48,.35)}
+.expHead .tt{font-family:var(--serif);font-weight:900;font-size:21px;color:var(--green-deep);flex:1}
+.expHead .x{width:34px;height:34px;border-radius:10px;background:#f1ecdd;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-2);transition:background .2s}
+.expHead .x:hover{background:#e7e1cf;color:var(--danger)}
+.expRow{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.expRow label{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+#expQ{height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;padding:0 10px;font-weight:600;font-size:13px;color:var(--green-deep)}
+#expQ:disabled{opacity:.55}
+.expTag{font-size:11.5px;font-weight:700;color:var(--green-ink);background:#e9f4ec;border:1px solid #cfe3d5;padding:5px 10px;border-radius:999px}
+#expStage{margin-top:14px;font-weight:700;font-size:14.5px;color:var(--green-deep);display:flex;align-items:center;gap:8px}
+#expStage .spin{width:14px;height:14px;border-radius:50%;border:2.5px solid #cfe3d5;border-top-color:var(--green);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.expTrack{height:12px;border-radius:999px;background:#e9e2cf;border:1px solid #ddd5c0;margin-top:9px;overflow:hidden}
+#expFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--green),var(--green-2) 55%,var(--orange) 82%,var(--red));transition:width .15s}
+.expMetaRow{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+#expMeta{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+#expPct{font-family:var(--brand);font-style:italic;font-weight:800;font-size:18px;color:var(--red-2)}
+#expNote{margin-top:10px;font-size:12px;font-weight:600;color:var(--ink-3);line-height:1.5}
+.expBtns{display:flex;gap:10px;margin-top:16px}
+.expBtns .btn{height:48px;flex:1;font-size:15px}
+#expDone{display:none;margin-top:16px;text-align:center}
+#expDone .big{width:100%;height:56px;font-size:17px}
+#expDone .dn{margin-top:8px;font-size:12px;font-weight:600;color:var(--ink-3);line-height:1.5}
+#expDone .row{display:flex;gap:10px;margin-top:12px}
+#expDone .row .btn{flex:1;height:44px;font-size:14px}
+.expCard.done #expRun{display:none}
+.expCard.done #expDone{display:block}
+.expCard.done #expStage .spin{display:none}
+#toastWrap{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;
+  box-shadow:var(--shadow);padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--ink);animation:toastIn .35s cubic-bezier(.2,.9,.3,1.2) both;max-width:min(360px,86vw)}
+.toast.warn{border-left-color:var(--warn)}
+.toast .tAct{flex:none;font-size:12.5px;font-weight:700;color:#fff;background:var(--green);padding:6px 12px;border-radius:9px}
+.toast .tAct:hover{filter:brightness(1.1)}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-16px)}}
+#footer{position:fixed;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;font-size:11.5px;font-weight:600;color:var(--ink-3);opacity:.85;pointer-events:none}
+#footer b{color:var(--orange-ink)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:700px){
+  :root{--head-h:54px}
+  .logo .wordmark{font-size:20px}
+  .logo .tag{display:none}
+  .badge{width:138px;height:48px}
+  .badge .b1{font-size:14px}
+  .badge .b2{font-size:9.5px;margin-top:7px}
+  .chip{height:33px;font-size:12px}
+  .chip.icon-only{width:33px}
+  .steps{display:none}
+  .headline .h1a{padding:0 22px}
+  .headline .h1a::before,.headline .h1a::after{width:14px}
+  .card{padding:14px 15px 16px;border-radius:16px}
+  .card .title{font-size:20px}
+  .box{width:42px;height:50px;font-size:25px}
+  .key{height:43px}
+  #unlockBtn{height:46px;font-size:15.5px}
+  .actions .btn{height:45px;padding:0 14px;font-size:14px}
+  #footer{display:none}
+  #toastWrap{left:10px;top:calc(var(--head-h) + 6px);bottom:auto}
+}
+@media (max-height:720px){
+  .headline .sub,.steps,.card .csub,.finTitle .fs{display:none}
+  .box{height:44px}
+  .key{height:39px}
+  .card{padding:12px 14px 14px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body data-state="intro">
+
+<canvas id="stage" aria-label="বিজয় দিবসের অ্যানিমেশন স্টেজ"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="roughEdge" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+  </filter>
+</defs></svg>
+
+<header id="topbar">
+  <a class="logo" href="https://uprintbd.com" target="_blank" rel="noopener" aria-label="Uprint — uprintbd.com">
+    <svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="9" y="3" width="14" height="8" fill="#fff" stroke="#e07b00" stroke-width="1.6"/>
+      <rect x="3" y="9" width="26" height="13" rx="3" fill="#f7941d"/>
+      <rect x="6" y="12.5" width="12" height="2.4" rx="1.2" fill="#fff" opacity=".9"/>
+      <circle cx="25" cy="13.5" r="1.7" fill="#fff"/>
+      <rect x="9" y="19" width="14" height="10" fill="#fff" stroke="#e07b00" stroke-width="1.6"/>
+      <path d="M12 22.5h8M12 25.5h6" stroke="#9aa5a0" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span><span class="wordmark">UPRINT</span><div class="tag">চিরসবুজ স্মৃতি • uprintbd.com</div></span>
+  </a>
+  <div class="top-right">
+    <div class="badge" aria-label="১৬ ডিসেম্বর মহান বিজয় দিবস">
+      <svg viewBox="0 0 190 64" aria-hidden="true"><g filter="url(#roughEdge)">
+        <rect x="6" y="3" width="178" height="29" fill="#006a4e" transform="rotate(-1 95 17)"/>
+        <rect x="14" y="28" width="172" height="28" fill="#c81e30" transform="rotate(1 100 42)"/>
+      </g></svg>
+      <div class="b-txt"><span class="b1">১৬ ডিসেম্বর</span><span class="b2">মহান বিজয় দিবস</span></div>
+    </div>
+    <button id="soundBtn" class="chip icon-only" type="button" aria-pressed="true" aria-label="শব্দ চালু / বন্ধ">
+      <svg class="on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg class="off" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" stroke="none"/><path d="m16 9 6 6M22 9l-6 6"/></svg>
+    </button>
+  </div>
+</header>
+
+<section id="introWrap" aria-hidden="false">
+  <div class="headline">
+    <span class="h1a">বিজয়ের দিন</span>
+    <div class="h1b">স্মৃতিগুলো হোক অমলিন</div>
+    <p class="sub"><b>Uprint</b>-এর সাথে, প্রতিটি স্মৃতি থাকুক চিরসবুজ।</p>
+    <div class="steps" aria-hidden="true"><span><i>১</i> কোড দিন</span><span><i>২</i> ফুল-ট্রে A4 প্রিন্ট</span><span><i>৩</i> ভিডিও নামান</span></div>
+  </div>
+  <div class="cardZone">
+    <div class="card" id="otpCard">
+      <div class="eyebrow">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        UPRINT সিকিউর প্রিন্ট • A4
+      </div>
+      <div class="title">স্মৃতির তালা খুলুন</div>
+      <div class="csub">৬-সংখ্যার বিজয় কোড লিখুন — প্রিন্টার থেকে A4 পেজ বের হবে।</div>
+      <div id="otpBoxes" role="group" aria-label="৬ সংখ্যার বিজয় কোড"></div>
+      <input id="otpInput" class="sr-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-label="বিজয় কোড লিখুন">
+      <div class="hintRow">
+        <span class="hint">💡 ইঙ্গিত: বিজয়ের দিন ১৬ + বছর ১৯৭১ → <b>161971</b></span>
+        <button id="demoBtn" class="linkBtn" type="button">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>অটো-ডেমো
+        </button>
+      </div>
+      <div id="keypad" aria-label="কীপ্যাড"></div>
+      <div id="otpStatus" class="status" aria-live="polite"></div>
+      <button id="unlockBtn" class="btn btn-green" type="button" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 7.7-1.5"/></svg>
+        A4 স্মৃতি প্রিন্ট করুন
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="hudWrap" class="sec-hide" aria-hidden="true">
+  <div class="hud">
+    <div class="row1">
+      <span class="pdot" aria-hidden="true"></span>
+      <span id="hudStatus" aria-live="polite">১৯৭১ থেকে স্মৃতি ছাপা হচ্ছে…</span>
+      <span id="hudPct">০%</span>
+      <button id="speedBtn" class="hudChip" type="button" title="প্লেব্যাক গতি">গতি ১×</button>
+      <button id="skipBtn" class="hudChip" type="button" title="সরাসরি ফলাফল দেখুন">স্কিপ
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4.5v15l10-7.5zM15 4.5h4v15h-4z"/></svg>
+      </button>
+    </div>
+    <div class="track"><div id="hudFill" class="fill"></div></div>
+    <div id="hudMeta">লাইন ০০০/১৪০ • A4 ২১০×২৯৭ মিমি • ৬০০ DPI</div>
+  </div>
+</section>
+
+<section id="finWrap" class="sec-hide" aria-hidden="true">
+  <div class="finTitle">
+    <div class="ft">এই তো <em>সেই সকাল!</em></div>
+    <div class="fs">১৬ ডিসেম্বর ১৯৭১ — পতাকা উঠেছিল, মাথা উঁচু হয়েছিল। A4 স্মৃতি এখন আপনার হাতে।</div>
+  </div>
+  <div class="finBottom">
+    <button id="backBtn" type="button">← কোড স্ক্রিনে ফিরুন</button>
+    <div class="actions">
+      <button id="videoBtn" class="btn btn-red" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3"/><path d="M9 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>
+        <span id="videoLabel">ভিডিও নামান</span><span id="videoSize"></span>
+      </button>
+      <button id="photoBtn" class="btn btn-green" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5.5-5.5 3 3L17 13l4 4"/></svg>
+        A4 ছবি নামান
+      </button>
+      <button id="replayBtn" class="btn btn-paper" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        আবার প্রিন্ট
+      </button>
+      <button id="shareBtn" class="btn btn-ghost" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="m8.4 10.8 7.2-3.6M8.4 13.2l7.2 3.6"/></svg>
+        শেয়ার
+      </button>
+    </div>
+    <div id="vidHint">ভিডিও তৈরি হতে ১০–৩০ সেকেন্ড লাগতে পারে • শেয়ার-রেডি ফাইল</div>
+  </div>
+</section>
+
+<section id="expWrap" class="sec-hide" aria-hidden="true">
+  <div class="expCard" id="expCard">
+    <div class="expHead">
+      <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
+      <span class="tt" id="expTitle">ভিডিও এক্সপোর্ট</span>
+      <button class="x" id="expClose" type="button" aria-label="বন্ধ করুন">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="expRun">
+      <div class="expRow">
+        <label for="expQ">কোয়ালিটি</label>
+        <select id="expQ">
+          <option value="1080">১০৮০×১৩৫০ • শেয়ার-রেডি</option>
+          <option value="720">৭২০×৯০০ • দ্রুত</option>
+        </select>
+        <span class="expTag">৩০ fps • সাউন্ডসহ</span>
+      </div>
+      <div id="expStage"><span class="spin"></span><span id="expStageTxt">প্রস্তুত হচ্ছে…</span></div>
+      <div class="expTrack"><div id="expFill"></div></div>
+      <div class="expMetaRow"><span id="expMeta">ফ্রেম ০/৬০০</span><span id="expPct">০%</span></div>
+      <div id="expNote">পুরো প্রিন্ট-অ্যানিমেশন নতুন করে রেন্ডার হচ্ছে — ট্যাব খোলা রাখুন।</div>
+      <div class="expBtns"><button id="expCancel" class="btn btn-ghost" type="button">বাতিল</button></div>
+    </div>
+    <div id="expDone">
+      <button id="expDl" class="btn btn-red big" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 21h16"/></svg>
+        <span id="expDlTxt">ভিডিও নামান</span>
+      </button>
+      <div class="dn">ডাউনলোড নিজে শুরু না হলে উপরের বোতামে চাপ দিন।</div>
+      <div class="row">
+        <button id="expAgain" class="btn btn-paper" type="button">আবার রেন্ডার</button>
+        <button id="expClose2" class="btn btn-green" type="button">ঠিক আছে</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="toastWrap" role="status" aria-live="polite"></div>
+<div id="footer"><b>uprintbd.com</b> • বিজয় দিবস সংস্করণ • ১৬ ডিসেম্বর ২০২৬</div>
+
+<script>
+(function(){
+'use strict';
+/* ---------------- utils ---------------- */
+const TAU=Math.PI*2,A4=297/210;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const bn=s=>String(s).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[+d]);
+const pad3=n=>String(n).padStart(3,'0');
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePtr=matchMedia('(pointer: fine)').matches;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+const bnToLatin=s=>s.replace(/[০-৯]/g,d=>String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+function fitFont(c,text,max,start,fam,weight){let s=start;do{c.font=weight+' '+s+'px '+fam;s-=2;}while(c.measureText(text).width>max&&s>10);return s;}
+
+/* ---------------- dom ---------------- */
+const cv=$('stage'),ctx=cv.getContext('2d',{alpha:false});
+const introWrap=$('introWrap'),hudWrap=$('hudWrap'),finWrap=$('finWrap');
+const otpCard=$('otpCard'),otpBoxes=$('otpBoxes'),otpInput=$('otpInput'),otpStatus=$('otpStatus');
+const keypad=$('keypad'),unlockBtn=$('unlockBtn'),demoBtn=$('demoBtn');
+const hudStatus=$('hudStatus'),hudPct=$('hudPct'),hudFill=$('hudFill'),hudMeta=$('hudMeta');
+const speedBtn=$('speedBtn'),skipBtn=$('skipBtn');
+const videoBtn=$('videoBtn'),videoLabel=$('videoLabel'),videoSize=$('videoSize'),vidHint=$('vidHint');
+const photoBtn=$('photoBtn'),replayBtn=$('replayBtn'),shareBtn=$('shareBtn'),backBtn=$('backBtn');
+const soundBtn=$('soundBtn'),toastWrap=$('toastWrap');
+const expWrap=$('expWrap'),expCard=$('expCard'),expQ=$('expQ'),expStageTxt=$('expStageTxt'),expFill=$('expFill'),
+      expMeta=$('expMeta'),expPct=$('expPct'),expNote=$('expNote'),expCancel=$('expCancel'),expClose=$('expClose'),
+      expDl=$('expDl'),expDlTxt=$('expDlTxt'),expAgain=$('expAgain'),expClose2=$('expClose2'),expTitle=$('expTitle');
+
+const CODE='161971',STEPS=140,PRINT_DUR=14,REVEAL_DUR=1.95,EXP_TOTAL=20,EXP_FPS=30;
+const boxes=[];for(let i=0;i<6;i++){const s=document.createElement('span');s.className='box';otpBoxes.appendChild(s);boxes.push(s);}
+['1','2','3','4','5','6','7','8','9','back','0','clear'].forEach(k=>{
+  const b=document.createElement('button');b.type='button';b.className='key'+(k==='back'||k==='clear'?' fn':'');
+  if(k==='back')b.innerHTML='<span class="kb"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13v14H8L2 12z"/><path d="m11.5 9.5 5 5M16.5 9.5l-5 5"/></svg>মুছুন</span>';
+  else if(k==='clear')b.innerHTML='<span class="kb">সব মুছুন</span>';
+  else b.innerHTML='<span class="kb">'+bn(k)+'</span><span class="kl">'+k+'</span>';
+  b.setAttribute('aria-label',k==='back'?'মুছুন':k==='clear'?'সব মুছুন':bn(k));
+  b.addEventListener('click',()=>{aInit();aResume();if(OTP.busy||W_.phase!=='intro')return;
+    if(k==='back'){OTP.val=OTP.val.slice(0,-1);sTap(0);}
+    else if(k==='clear'){OTP.val='';setStatus('');sTap(0);}
+    else if(OTP.val.length<6){OTP.val+=k;sTap(+k);}
+    renderOtp();maybeValidate();});
+  keypad.appendChild(b);
+});
+
+/* ---------------- audio ---------------- */
+const A={ctx:null,master:null,noiseBuf:null,muted:false,whir:null,lastTick:0,lastBuzz:0};
+function mkNoise(c){const len=c.sampleRate,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;return b;}
+function aInit(){if(A.ctx)return;try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  A.ctx=new AC();A.master=A.ctx.createGain();A.master.gain.value=A.muted?0:.9;A.master.connect(A.ctx.destination);
+  A.noiseBuf=mkNoise(A.ctx);}catch(e){A.ctx=null;}}
+function aResume(){if(A.ctx&&A.ctx.state==='suspended')A.ctx.resume().catch(()=>{});}
+const aOk=()=>A.ctx&&A.ctx.state==='running';
+function toneAt(c,out,at,f,dur,o){o=o||{};
+  const osc=c.createOscillator(),g=c.createGain();osc.type=o.type||'sine';osc.frequency.setValueAtTime(f,at);
+  if(o.slide)osc.frequency.linearRampToValueAtTime(o.slide,at+dur);
+  const a=o.a||.012,r=o.r||.09,gp=o.g||.1;
+  g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(gp,at+a);
+  g.gain.setValueAtTime(gp,at+Math.max(a,dur-r));g.gain.linearRampToValueAtTime(.0001,at+dur+r);
+  osc.connect(g);g.connect(out);
+  if(o.vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=5.5;lg.gain.value=o.vib;l.connect(lg);lg.connect(osc.frequency);l.start(at);l.stop(at+dur+r+.05);}
+  osc.start(at);osc.stop(at+dur+r+.05);}
+function noiseAt(c,out,buf,at,dur,o){o=o||{};
+  const s=c.createBufferSource();s.buffer=buf;s.loop=true;
+  const f=c.createBiquadFilter();f.type=o.ft||'highpass';f.frequency.value=o.f||1200;f.Q.value=o.q||.8;
+  const g=c.createGain(),gp=o.g||.1;
+  g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(gp,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+dur);
+  s.connect(f);f.connect(g);g.connect(out);s.start(at,Math.random()*.4);s.stop(at+dur+.05);}
+function whirAt(c,out,at,dur){
+  const o=c.createOscillator();o.type='sawtooth';o.frequency.value=82;
+  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=620;
+  const g=c.createGain();g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.034,at+.4);
+  g.gain.setValueAtTime(.034,at+Math.max(.5,dur-.2));g.gain.linearRampToValueAtTime(.0001,at+dur);
+  const l=c.createOscillator();l.frequency.value=13;const lg=c.createGain();lg.gain.value=.02;
+  l.connect(lg);lg.connect(g.gain);o.connect(lp);lp.connect(g);g.connect(out);
+  o.start(at);l.start(at);o.stop(at+dur+.05);l.stop(at+dur+.05);return{o,l,g};}
+function melodyAt(c,out,at){
+  const seq=[[587.33,.42],[739.99,.42],[880,.42],[987.77,.62],[880,.42],[739.99,.42],[659.25,.42],[587.33,.95]];
+  let t=at+.05;seq.forEach(n=>{toneAt(c,out,t,n[0],n[1],{g:.11,a:.06,r:.28,vib:4});t+=n[1]*.92;});
+  toneAt(c,out,at,146.83,4.4,{type:'triangle',g:.045,a:.5,r:1.1});
+  toneAt(c,out,at,220,4.4,{type:'triangle',g:.035,a:.5,r:1.1});
+  toneAt(c,out,at,1174.66,.7,{g:.09,r:.6});toneAt(c,out,at+1.7,1174.66,.7,{g:.07,r:.6});}
+function powerAt(c,out,buf,at){toneAt(c,out,at,55,.5,{type:'sawtooth',g:.05,slide:118,r:.15});
+  noiseAt(c,out,buf,at+.05,.05,{f:2500,g:.06});toneAt(c,out,at+.42,220,.12,{g:.05});}
+function tearAt(c,out,buf,at){noiseAt(c,out,buf,at,.16,{f:900,g:.2});toneAt(c,out,at,300,.13,{g:.08,slide:120,r:.06});}
+function popAt(c,out,buf,at){noiseAt(c,out,buf,at,.2,{ft:'bandpass',f:750,g:.18,q:.6});
+  [660,880,990].forEach((f,i)=>toneAt(c,out,at+.02+i*.05,f,.14,{g:.05,r:.12}));}
+const sTap=d=>{if(!aOk())return;const t=A.ctx.currentTime;toneAt(A.ctx,A.master,t,620+d*22,.05,{g:.055,r:.05});noiseAt(A.ctx,A.master,A.noiseBuf,t,.02,{f:4000,g:.02});};
+const sErr=()=>{if(!aOk())return;const t=A.ctx.currentTime;toneAt(A.ctx,A.master,t,150,.11,{type:'square',g:.09,r:.05});toneAt(A.ctx,A.master,t+.13,128,.13,{type:'square',g:.09,r:.06});};
+const sUnlock=()=>{if(!aOk())return;const t=A.ctx.currentTime;[440,554.4,659.3].forEach((f,i)=>toneAt(A.ctx,A.master,t+i*.09,f,.32,{g:.1,r:.25}));toneAt(A.ctx,A.master,t+.28,1318.5,.5,{g:.05,r:.4});};
+const sPower=()=>{if(aOk())powerAt(A.ctx,A.master,A.noiseBuf,A.ctx.currentTime+.02);};
+const sTear=()=>{if(aOk())tearAt(A.ctx,A.master,A.noiseBuf,A.ctx.currentTime);};
+const sBurst=()=>{if(!aOk())return;popAt(A.ctx,A.master,A.noiseBuf,A.ctx.currentTime);melodyAt(A.ctx,A.master,A.ctx.currentTime);};
+function sTick(i){if(!aOk())return;const n=A.ctx.currentTime;if(n-A.lastTick<.045)return;A.lastTick=n;
+  noiseAt(A.ctx,A.master,A.noiseBuf,n,.014,{f:i%2?3000:2400,g:.045});}
+function sBuzz(){if(!aOk())return;const n=A.ctx.currentTime;if(n-A.lastBuzz<.26)return;A.lastBuzz=n;
+  toneAt(A.ctx,A.master,n,132,.06,{type:'square',g:.032,r:.04});noiseAt(A.ctx,A.master,A.noiseBuf,n,.05,{ft:'bandpass',f:900,g:.03});}
+function whirStart(){if(!aOk()||A.whir)return;A.whir=whirAt(A.ctx,A.master,A.ctx.currentTime,3600);}
+function whirStop(){if(!A.whir)return;const w=A.whir;A.whir=null;try{const t=A.ctx.currentTime;
+  w.g.gain.cancelScheduledValues(t);w.g.gain.setValueAtTime(Math.max(.0001,w.g.gain.value),t);w.g.gain.linearRampToValueAtTime(.0001,t+.18);
+  w.o.stop(t+.25);w.l.stop(t+.25);}catch(e){}}
+function setMuted(m){A.muted=m;if(A.ctx)A.master.gain.setTargetAtTime(m?0:.9,A.ctx.currentTime,.02);
+  soundBtn.classList.toggle('muted',m);soundBtn.setAttribute('aria-pressed',String(!m));}
+
+/* ---------------- 1971 photo ---------------- */
+const PHW=900,PHH=1125,photo=document.createElement('canvas');photo.width=PHW;photo.height=PHH;
+function buildPhoto(){
+  const c=photo.getContext('2d'),R=mulberry32(1971);
+  let g=c.createLinearGradient(0,0,0,PHH);g.addColorStop(0,'#d9d6cf');g.addColorStop(.55,'#c2beb6');g.addColorStop(1,'#a9a59d');
+  c.fillStyle=g;c.fillRect(0,0,PHW,PHH);
+  c.fillStyle='rgba(255,255,255,.16)';
+  [[210,140,190,34],[560,90,230,30],[720,230,180,26],[340,300,240,30]].forEach(cl=>{c.beginPath();c.ellipse(cl[0],cl[1],cl[2],cl[3],0,0,TAU);c.fill();});
+  c.strokeStyle='#4b473f';c.lineCap='round';
+  [[640,130,13],[700,180,10],[760,120,12],[810,220,9],[600,250,8]].forEach(b=>{c.lineWidth=b[2]*.18;c.beginPath();
+    c.moveTo(b[0]-b[2],b[1]);c.quadraticCurveTo(b[0]-b[2]*.45,b[1]-b[2]*.7,b[0],b[1]);c.quadraticCurveTo(b[0]+b[2]*.45,b[1]-b[2]*.7,b[0]+b[2],b[1]);c.stroke();});
+  c.fillStyle='#716c63';[[70,560,52],[140,540,60],[215,570,46],[100,610,48],[190,615,42]].forEach(t=>{c.beginPath();c.arc(t[0],t[1],t[2],0,TAU);c.fill();});
+  c.strokeStyle='#57534b';c.lineWidth=7;[[100,640],[180,650]].forEach(t=>{c.beginPath();c.moveTo(t[0],t[1]);c.lineTo(t[0]+6,t[1]-55);c.stroke();});
+  c.fillStyle='#97928a';c.fillRect(640,470,245,175);
+  c.fillStyle='#8a857d';c.fillRect(640,470,245,14);c.fillRect(640,556,245,8);
+  c.fillStyle='rgba(79,75,68,.85)';
+  for(let r=0;r<2;r++)for(let i=0;i<5;i++){const x=660+i*46,y=497+r*74;c.beginPath();c.moveTo(x,y+40);c.lineTo(x,y+10);c.arc(x+11,y+10,11,Math.PI,0);c.lineTo(x+22,y+40);c.closePath();c.fill();}
+  c.fillStyle='#7d786f';for(let i=0;i<12;i++)c.fillRect(646+i*20,458,4,12);
+  c.fillStyle='rgba(60,57,51,.25)';c.fillRect(640,470,10,175);
+  c.fillStyle='rgba(181,177,168,.5)';c.fillRect(0,628,PHW,36);
+  function fig(x,y,h,col,arm,flag,topi,rim){
+    c.fillStyle=col;c.strokeStyle=col;
+    c.beginPath();c.arc(x,y-h,h*.16,0,TAU);c.fill();
+    c.beginPath();c.moveTo(x-h*.30,y);c.quadraticCurveTo(x-h*.26,y-h*.72,x,y-h*.80);c.quadraticCurveTo(x+h*.26,y-h*.72,x+h*.30,y);c.closePath();c.fill();
+    if(topi){c.fillStyle='#ddd8ce';c.beginPath();c.ellipse(x,y-h*1.10,h*.155,h*.075,0,0,TAU);c.fill();
+      c.strokeStyle='rgba(90,86,78,.5)';c.lineWidth=2;c.beginPath();c.moveTo(x-h*.15,y-h*1.07);c.lineTo(x+h*.15,y-h*1.07);c.stroke();c.strokeStyle=col;}
+    if(arm){c.lineWidth=h*.09;c.lineCap='round';
+      c.beginPath();c.moveTo(x-h*.2,y-h*.6);c.lineTo(x-h*.42,y-h*1.12);c.stroke();
+      c.beginPath();c.arc(x-h*.43,y-h*1.15,h*.065,0,TAU);c.fill();
+      c.beginPath();c.moveTo(x+h*.2,y-h*.6);c.lineTo(x+h*.4,y-h*1.08);c.stroke();
+      c.beginPath();c.arc(x+h*.41,y-h*1.11,h*.065,0,TAU);c.fill();}
+    if(flag){c.lineWidth=h*.05;c.beginPath();c.moveTo(x+h*.24,y-h*.5);c.lineTo(x+h*.34,y-h*1.5);c.stroke();
+      const fx=x+h*.34,fy=y-h*1.5;c.beginPath();c.moveTo(fx,fy);c.quadraticCurveTo(fx+h*.3,fy-h*.06,fx+h*.55,fy+h*.02);
+      c.lineTo(fx+h*.5,fy+h*.3);c.quadraticCurveTo(fx+h*.25,fy+h*.36,fx-h*.02,fy+h*.28);c.closePath();c.fill();
+      c.fillStyle='#cfccc4';c.beginPath();c.arc(fx+h*.26,fy+h*.15,h*.085,0,TAU);c.fill();c.fillStyle=col;}
+    if(rim){c.strokeStyle='rgba(120,114,104,.55)';c.lineWidth=2.5;c.beginPath();c.arc(x,y-h,h*.16,-.6,1.2);c.stroke();c.strokeStyle=col;}
+  }
+  for(let i=0;i<22;i++)fig(30+i*41+R()*16,640+R()*14,52+R()*16,'#6d6961',R()<.2,false,false,false);
+  for(let i=0;i<15;i++)fig(45+i*60+R()*22,700+R()*22,86+R()*22,'#57534b',R()<.4,(i===3||i===11),R()<.3,false);
+  const skin='#c9c3b6',shirt='#ece8de',dark='#26231f';
+  c.lineCap='round';
+  c.strokeStyle='#4a463f';c.lineWidth=7;c.beginPath();c.moveTo(452,470);c.quadraticCurveTo(492,280,540,96);c.stroke();
+  c.strokeStyle='rgba(160,154,142,.8)';c.lineWidth=2;c.beginPath();c.moveTo(450,468);c.quadraticCurveTo(490,280,538,96);c.stroke();
+  c.fillStyle='#2f2c28';c.beginPath();c.moveTo(540,102);c.bezierCurveTo(640,86,720,122,792,102);
+  c.lineTo(770,212);c.bezierCurveTo(700,234,618,198,527,218);c.closePath();c.fill();
+  c.strokeStyle='rgba(255,255,255,.13)';c.lineWidth=5;
+  c.beginPath();c.moveTo(560,120);c.quadraticCurveTo(660,104,750,122);c.stroke();
+  c.beginPath();c.moveTo(548,180);c.quadraticCurveTo(650,168,742,186);c.stroke();
+  c.fillStyle='#d6d2c8';c.beginPath();c.arc(655,156,47,0,TAU);c.fill();
+  c.fillStyle='rgba(47,44,40,.15)';c.beginPath();c.arc(668,164,44,0,TAU);c.fill();
+  c.fillStyle='#35322c';c.beginPath();c.moveTo(445,686);c.lineTo(516,684);c.lineTo(511,806);c.lineTo(452,806);c.closePath();c.fill();
+  c.strokeStyle=shirt;c.lineWidth=25;c.beginPath();c.moveTo(441,566);c.lineTo(420,618);c.stroke();
+  c.strokeStyle=skin;c.lineWidth=15;c.beginPath();c.moveTo(420,618);c.lineTo(431,662);c.stroke();
+  c.fillStyle=skin;c.beginPath();c.arc(432,667,9.5,0,TAU);c.fill();
+  c.fillStyle=shirt;c.beginPath();c.moveTo(438,558);c.quadraticCurveTo(476,548,520,554);
+  c.lineTo(516,690);c.lineTo(494,694);c.lineTo(474,690);c.lineTo(452,694);c.lineTo(444,690);c.closePath();c.fill();
+  c.strokeStyle='rgba(58,54,47,.35)';c.lineWidth=3;c.stroke();
+  c.strokeStyle='rgba(185,180,169,.7)';c.lineWidth=3;
+  [[470,582,462,662],[492,578,499,656],[456,602,451,656]].forEach(f=>{c.beginPath();c.moveTo(f[0],f[1]);c.quadraticCurveTo((f[0]+f[2])/2-5,(f[1]+f[3])/2,f[2],f[3]);c.stroke();});
+  c.strokeStyle='rgba(246,242,232,.6)';c.lineWidth=2.5;c.beginPath();c.moveTo(440,562);c.lineTo(446,688);c.stroke();
+  c.strokeStyle=shirt;c.lineWidth=26;c.beginPath();c.moveTo(514,566);c.lineTo(487,507);c.stroke();
+  c.strokeStyle=skin;c.lineWidth=16;c.beginPath();c.moveTo(487,507);c.lineTo(456,472);c.stroke();
+  c.fillStyle=skin;c.beginPath();c.arc(453,467,11,0,TAU);c.fill();
+  c.strokeStyle='rgba(90,85,76,.6)';c.lineWidth=2;c.beginPath();c.arc(453,467,11,-.5,2.2);c.stroke();
+  c.fillStyle='#d9d4c9';c.beginPath();c.moveTo(462,552);c.lineTo(476,566);c.lineTo(482,550);c.closePath();c.fill();
+  c.beginPath();c.moveTo(494,550);c.lineTo(482,566);c.lineTo(476,552);c.closePath();c.fill();
+  c.fillStyle=skin;c.fillRect(466,534,17,16);
+  c.fillStyle=dark;c.beginPath();c.ellipse(483,501,28,23,-.25,0,TAU);c.fill();
+  c.fillStyle=skin;c.beginPath();c.arc(472,517,23,0,TAU);c.fill();
+  c.fillStyle=dark;c.beginPath();c.ellipse(489,502,17,13,-.3,0,TAU);c.fill();
+  c.fillStyle=skin;c.beginPath();c.arc(493,519,4.5,0,TAU);c.fill();
+  c.strokeStyle='#3a352e';c.lineWidth=2.6;
+  c.beginPath();c.moveTo(455,503);c.quadraticCurveTo(462,499,468,502);c.stroke();
+  c.beginPath();c.moveTo(457,509);c.quadraticCurveTo(462,512,467,509);c.stroke();
+  c.beginPath();c.moveTo(453,514);c.lineTo(450,522);c.stroke();
+  c.fillStyle='#3a352e';c.beginPath();c.ellipse(456,530,6.5,8.5,.15,0,TAU);c.fill();
+  c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2;c.beginPath();c.moveTo(451,525);c.lineTo(461,524);c.stroke();
+  c.strokeStyle='rgba(90,85,76,.35)';c.lineWidth=2;c.beginPath();c.arc(474,520,21,-.4,1.1);c.stroke();
+  c.strokeStyle='#4a463f';c.lineWidth=6;c.beginPath();c.moveTo(150,1090);c.lineTo(322,762);c.stroke();
+  c.strokeStyle='rgba(160,154,142,.7)';c.lineWidth=1.8;c.beginPath();c.moveTo(148,1088);c.lineTo(320,762);c.stroke();
+  [60,165,275,385,470,560,660,770,865].forEach((x,i)=>fig(x,1010+R()*40,150+R()*45,'#2b2823',(i===0||i===4||i===8),false,(i%2===1),true));
+  c.fillStyle='#2b2823';c.fillRect(0,1020,PHW,105);
+  c.fillStyle=skin;c.beginPath();c.arc(305,790,10,0,TAU);c.fill();
+  c.globalCompositeOperation='multiply';c.fillStyle='rgba(112,104,88,.10)';c.fillRect(0,0,PHW,PHH);c.globalCompositeOperation='source-over';
+  g=c.createRadialGradient(PHW/2,PHH*.44,PHH*.28,PHW/2,PHH*.5,PHH*.78);
+  g.addColorStop(0,'rgba(20,18,14,0)');g.addColorStop(1,'rgba(20,18,14,.4)');c.fillStyle=g;c.fillRect(0,0,PHW,PHH);
+  const id=c.getImageData(0,0,PHW,PHH),px=id.data;
+  for(let i=0;i<px.length;i+=4){const n=(R()*2-1)*15;px[i]+=n;px[i+1]+=n;px[i+2]+=n;}
+  c.putImageData(id,0,0);
+  c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=1.5;
+  [214,733].forEach(x=>{c.beginPath();c.moveTo(x,0);c.lineTo(x+8,PHH);c.stroke();});
+  c.fillStyle='rgba(30,28,24,.14)';for(let i=0;i<46;i++){c.beginPath();c.arc(R()*PHW,R()*PHH,R()*1.8+.4,0,TAU);c.fill();}
+  c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=22;c.strokeRect(8,8,PHW-16,PHH-16);
+  c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=40;c.strokeRect(4,4,PHW-8,PHH-8);
+}
+
+/* ---------------- layout ---------------- */
+const grainTile=document.createElement('canvas');grainTile.width=160;grainTile.height=160;
+(function(){const c=grainTile.getContext('2d'),id=c.createImageData(160,160);
+  for(let i=0;i<id.data.length;i+=4){const v=110+Math.random()*90;id.data[i]=v;id.data[i+1]=v;id.data[i+2]=v;id.data[i+3]=255;}
+  c.putImageData(id,0,0);})();
+function computeLayout(W,H){
+  const stageW=clamp(Math.min(W,560,H*.62),300,560);
+  let pw=Math.min(stageW*.90,(H-146)/1.486);
+  pw=Math.max(pw,240);
+  const ph=pw*.30,px=W/2;
+  const printY=H-ph-14,slotY=printY+ph*.10;
+  const introY=H-Math.min(ph*.62,150);
+  const paperW=pw*.86,paperH=paperW*A4,topMargin=132;
+  const availH=Math.max(170,H-250),fs=Math.min(1,availH/paperH);
+  return{W,H,stageW,pw,ph,px,printY,slotY,introY,topMargin,slotX0:px-pw*.43,slotW:pw*.86,paperW,paperH,
+    sun:{x:W*.155,y:H*.565,r:Math.min(W,H)*.135},
+    fit:{s:fs,cx:W/2,yB:(topMargin+(H-118))/2+paperH*fs/2}};
+}
+function brushBand(c,x0,y0,x1,y1,w,col,R,alpha){
+  const dx=x1-x0,dy=y1-y0,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,N=26;
+  c.save();c.globalAlpha=alpha;c.fillStyle=col;c.beginPath();
+  for(let i=0;i<=N;i++){const t=i/N,tp=Math.pow(Math.sin(Math.PI*clamp(t,.02,.98)),.32),off=w/2*tp*(.72+R()*.55);
+    const x=x0+dx*t+nx*off,y=y0+dy*t+ny*off;i?c.lineTo(x,y):c.moveTo(x,y);}
+  for(let i=N;i>=0;i--){const t=i/N,tp=Math.pow(Math.sin(Math.PI*clamp(t,.02,.98)),.32),off=w/2*tp*(.72+R()*.55);
+    c.lineTo(x0+dx*t-nx*off,y0+dy*t-ny*off);}
+  c.closePath();c.fill();
+  c.strokeStyle='rgba(255,255,255,.10)';
+  for(let s=0;s<3;s++){const o=(R()-.5)*w*.5;c.lineWidth=w*.06+R()*3;c.beginPath();
+    c.moveTo(x0+nx*o+dx*.05,y0+ny*o+dy*.05);c.lineTo(x0+nx*o+dx*.92,y0+ny*o+dy*.92);c.stroke();}
+  c.strokeStyle='rgba(244,240,230,.22)';
+  for(let s=0;s<4;s++){const o=(R()-.5)*w*.7;c.lineWidth=1.5+R()*2.5;c.beginPath();
+    c.moveTo(x0+nx*o+dx*(.1+R()*.2),y0+ny*o+dy*.1);c.lineTo(x0+nx*o+dx*(.6+R()*.35),y0+ny*o+dy*.85);c.stroke();}
+  c.restore();}
+function bgFigure(c,x,y,h,col,R,arm,flag){
+  c.fillStyle=col;c.strokeStyle=col;
+  c.beginPath();c.arc(x,y-h,h*.15,0,TAU);c.fill();
+  c.beginPath();c.moveTo(x-h*.28,y);c.quadraticCurveTo(x-h*.24,y-h*.7,x,y-h*.78);c.quadraticCurveTo(x+h*.24,y-h*.7,x+h*.28,y);c.closePath();c.fill();
+  c.lineCap='round';
+  if(arm){c.lineWidth=h*.085;
+    c.beginPath();c.moveTo(x-h*.18,y-h*.58);c.lineTo(x-h*.4,y-h*1.1);c.stroke();
+    c.beginPath();c.arc(x-h*.41,y-h*1.13,h*.06,0,TAU);c.fill();
+    c.beginPath();c.moveTo(x+h*.18,y-h*.58);c.lineTo(x+h*.38,y-h*1.05);c.stroke();
+    c.beginPath();c.arc(x+h*.39,y-h*1.08,h*.06,0,TAU);c.fill();}
+  if(flag){c.lineWidth=h*.045;c.beginPath();c.moveTo(x+h*.2,y-h*.5);c.lineTo(x+h*.3,y-h*1.45);c.stroke();
+    const fx=x+h*.3,fy=y-h*1.45;c.fillStyle='#0c5a40';c.beginPath();c.moveTo(fx,fy);
+    c.quadraticCurveTo(fx+h*.3,fy-h*.05,fx+h*.55,fy+h*.03);c.lineTo(fx+h*.5,fy+h*.3);
+    c.quadraticCurveTo(fx+h*.25,fy+h*.36,fx-h*.02,fy+h*.27);c.closePath();c.fill();c.fillStyle=col;}
+}
+function buildSprites(c,W,H,L){
+  const R=mulberry32(1612),pad=Math.ceil(Math.max(W,H)*.07)+8;
+  const bg=document.createElement('canvas');bg.width=W+pad*2;bg.height=H+pad*2;
+  const b=bg.getContext('2d');
+  b.fillStyle='#f4f0e6';b.fillRect(0,0,bg.width,bg.height);
+  b.save();b.translate(pad,pad);
+  b.strokeStyle='rgba(10,92,68,.05)';b.lineWidth=1.2;
+  for(let y=-20;y<H+40;y+=84)for(let x=((y/84)%2?42:0)-20;x<W+40;x+=84){
+    b.beginPath();b.moveTo(x,y-9);b.quadraticCurveTo(x+9,y,x,y+9);b.quadraticCurveTo(x-9,y,x,y-9);b.stroke();
+    b.beginPath();b.arc(x,y,1.6,0,TAU);b.stroke();}
+  const sx=L.sun.x,sy=L.sun.y,sr=L.sun.r;
+  let g=b.createRadialGradient(sx-sr*.25,sy-sr*.25,sr*.1,sx,sy,sr);
+  g.addColorStop(0,'#f0434e');g.addColorStop(.65,'#e0273a');g.addColorStop(1,'#b81626');
+  b.fillStyle=g;b.beginPath();b.arc(sx,sy,sr,0,TAU);b.fill();
+  b.fillStyle='rgba(120,10,20,.12)';for(let i=0;i<26;i++){b.beginPath();b.arc(sx+(R()-.5)*sr*1.7,sy+(R()-.5)*sr*1.7,R()*sr*.09,0,TAU);b.fill();}
+  const mx=W*.165,my=H*.70,u=Math.min(W,H);
+  b.fillStyle='rgba(90,108,96,.5)';b.fillRect(mx-u*.16,my-4,u*.32,6);
+  for(let i=-3;i<=3;i++){const hh=u*.34*(1-Math.abs(i)*.22),hw=u*.030*(1-Math.abs(i)*.10),x=mx+i*u*.052;
+    b.fillStyle='rgba(214,220,212,.92)';b.beginPath();b.moveTo(x-hw,my);b.lineTo(x,my-hh);b.lineTo(x,my);b.closePath();b.fill();
+    b.fillStyle='rgba(116,134,122,.92)';b.beginPath();b.moveTo(x,my);b.lineTo(x,my-hh);b.lineTo(x+hw,my);b.closePath();b.fill();
+    b.strokeStyle='rgba(40,58,48,.4)';b.lineWidth=1;b.beginPath();b.moveTo(x-hw,my);b.lineTo(x,my-hh);b.lineTo(x+hw,my);b.stroke();}
+  brushBand(b,-W*.06,H*.28,W*.40,H*.80,H*.15,'#0a7d54',R,.9);
+  brushBand(b,-W*.08,H*.34,W*.34,H*.86,H*.11,'#006a4e',R,.95);
+  brushBand(b,-W*.05,H*.868,W*1.05,H*.845,H*.15,'#0b5c40',R,1);
+  g=b.createLinearGradient(0,H*.86,0,H);g.addColorStop(0,'rgba(6,56,42,0)');g.addColorStop(1,'rgba(6,44,32,.9)');
+  b.fillStyle=g;b.fillRect(0,H*.85,W,H*.15);
+  brushBand(b,W*.55,H*.90,W*1.05,H*.87,H*.06,'#0e6b4a',R,.6);
+  for(let i=0;i<11;i++)bgFigure(b,W*.62+i*W*.037+R()*W*.012,H*.858+R()*8,H*(.07+R()*.05),'#0e4634',R,R()<.6,i===6);
+  b.restore();
+  const pr=document.createElement('canvas');pr.width=Math.ceil(L.pw);pr.height=Math.ceil(L.ph*1.06);
+  const p=pr.getContext('2d'),pw=L.pw,ph=L.ph;
+  g=p.createLinearGradient(0,0,0,ph*.45);g.addColorStop(0,'#41464d');g.addColorStop(1,'#23262b');
+  rr(p,0,0,pw,ph*.46,pw*.02);p.fillStyle=g;p.fill();
+  p.strokeStyle='rgba(255,255,255,.09)';p.lineWidth=1.5;p.beginPath();p.moveTo(pw*.03,2);p.lineTo(pw*.97,2);p.stroke();
+  // output slot: deep opening with inner shadow + guide lips
+  rr(p,pw*.065,ph*.075,pw*.87,ph*.075,4);p.fillStyle='#05070a';p.fill();
+  g=p.createLinearGradient(0,ph*.075,0,ph*.15);g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(60,66,74,.5)');
+  rr(p,pw*.07,ph*.085,pw*.86,ph*.05,3);p.fillStyle=g;p.fill();
+  p.fillStyle='rgba(255,255,255,.10)';p.fillRect(pw*.07,ph*.075,pw*.86,1.5);
+  p.fillStyle='#4a5057';rr(p,pw*.045,ph*.06,pw*.024,ph*.095,2);p.fill();rr(p,pw*.931,ph*.06,pw*.024,ph*.095,2);p.fill();
+  g=p.createLinearGradient(0,ph*.3,0,ph);g.addColorStop(0,'#2e3238');g.addColorStop(.5,'#22252a');g.addColorStop(1,'#17191d');
+  rr(p,0,ph*.30,pw,ph*.70,pw*.022);p.fillStyle=g;p.fill();
+  p.strokeStyle='rgba(0,0,0,.5)';p.lineWidth=1.5;p.beginPath();p.moveTo(pw*.02,ph*.345);p.lineTo(pw*.98,ph*.345);p.stroke();
+  p.strokeStyle='rgba(255,255,255,.05)';p.beginPath();p.moveTo(pw*.02,ph*.36);p.lineTo(pw*.98,ph*.36);p.stroke();
+  p.fillStyle='#121417';for(let i=0;i<5;i++){rr(p,pw*.045,ph*(.45+i*.055),pw*.06,ph*.02,2);p.fill();}
+  g=p.createLinearGradient(0,ph*.78,0,ph*1.04);g.addColorStop(0,'#d3d7db');g.addColorStop(1,'#969ca3');
+  p.beginPath();p.moveTo(pw*.10,ph*.80);p.lineTo(pw*.90,ph*.80);p.lineTo(pw*.94,ph*1.03);p.lineTo(pw*.06,ph*1.03);p.closePath();
+  p.fillStyle=g;p.fill();p.strokeStyle='#5f656c';p.lineWidth=1.5;p.stroke();
+  p.fillStyle='#0d0f11';rr(p,pw*.08,ph*.775,pw*.84,ph*.035,3);p.fill();
+  p.strokeStyle='rgba(255,255,255,.5)';p.lineWidth=1;p.beginPath();p.moveTo(pw*.12,ph*.83);p.lineTo(pw*.88,ph*.83);p.stroke();
+  rr(p,pw*.855,ph*.42,pw*.105,ph*.17,4);p.fillStyle='#101215';p.fill();
+  p.strokeStyle='rgba(255,255,255,.07)';p.stroke();
+  p.fillStyle='#3f454c';p.beginPath();p.arc(pw*.92,ph*.505,pw*.010,0,TAU);p.fill();
+  p.beginPath();p.arc(pw*.943,ph*.505,pw*.007,0,TAU);p.fill();
+  p.fillStyle='#f7941d';rr(p,pw*.045,ph*.60,pw*.05,ph*.10,3);p.fill();
+  p.fillStyle='#fff';p.fillRect(pw*.055,ph*.625,pw*.028,ph*.016);p.fillRect(pw*.055,ph*.655,pw*.02,ph*.014);
+  p.font='italic 800 '+Math.round(pw*.06)+'px Kanit, sans-serif';p.fillStyle='#f7941d';
+  p.textAlign='left';p.textBaseline='middle';p.fillText('UPRINT',pw*.11,ph*.655);
+  p.font='600 '+Math.max(8,Math.round(pw*.02))+'px "Hind Siliguri", sans-serif';p.fillStyle='#8b9199';
+  p.fillText('UP-1971 • A4 ফুল-ট্রে • ঢাকা',pw*.045,ph*.90);
+  p.fillStyle='#0c0e10';rr(p,pw*.06,ph*.985,pw*.09,ph*.03,2);p.fill();rr(p,pw*.85,ph*.985,pw*.09,ph*.03,2);p.fill();
+  const vig=document.createElement('canvas');vig.width=W;vig.height=H;
+  const v=vig.getContext('2d');
+  g=v.createRadialGradient(W/2,H*.46,Math.min(W,H)*.36,W/2,H*.5,Math.max(W,H)*.75);
+  g.addColorStop(0,'rgba(8,24,17,0)');g.addColorStop(1,'rgba(8,24,17,.26)');
+  v.fillStyle=g;v.fillRect(0,0,W,H);
+  return{bg,printer:pr,vig,pad,pat:c.createPattern(grainTile,'repeat')};
+}
+
+/* ---------------- A4 page: reveals TOP-FIRST as it feeds out of the slot ---------------- */
+function drawPage(c,pw,x,yB,s,rot,visH,glow){
+  const fullH=pw*A4,m=pw*.055;
+  visH=clamp(visH,0,fullH);if(visH<1)return;
+  const Y=t=>t-visH;                       // page top edge sits at -visH → top prints first
+  c.save();c.translate(x,yB);c.rotate(rot);c.scale(s,s);
+  c.shadowColor='rgba(8,20,14,.38)';c.shadowBlur=16;c.shadowOffsetY=8;
+  c.fillStyle='#ffffff';c.fillRect(-pw/2,-visH,pw,visH);
+  c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;
+  c.strokeStyle='rgba(28,42,36,.28)';c.lineWidth=1;c.strokeRect(-pw/2+.5,-visH+.5,pw-1,visH-1);
+  c.save();c.beginPath();c.rect(-pw/2,-visH,pw,visH);c.clip();
+  const ui='"Hind Siliguri","Noto Sans Bengali",sans-serif',serif='"Noto Serif Bengali",serif';
+  // printed header band — first thing out of the printer
+  const bandH=pw*.115;
+  let g=c.createLinearGradient(-pw/2,0,pw/2,0);g.addColorStop(0,'#04382a');g.addColorStop(.62,'#006a4e');g.addColorStop(1,'#0a8f5f');
+  c.fillStyle=g;c.fillRect(-pw/2,Y(0),pw,bandH);
+  const fw=pw*.095,fh=fw*.62,fx=-pw/2+m,fy=Y(bandH*.5-fh*.5);
+  c.fillStyle='#fff';c.fillRect(fx,fy,fw,fh);
+  c.fillStyle='#e0273a';c.beginPath();c.arc(fx+fw*.45,fy+fh/2,fh*.31,0,TAU);c.fill();
+  c.textBaseline='middle';c.textAlign='left';c.fillStyle='#ffffff';
+  const ht='বিজয়ের মুহূর্ত';fitFont(c,ht,pw*.5,pw*.072,serif,'900');
+  c.fillText(ht,fx+fw+pw*.028,Y(bandH*.52));
+  c.textAlign='right';c.fillStyle='#ffd166';
+  const hd='১৬ ডিসেম্বর ১৯৭১';fitFont(c,hd,pw*.32,pw*.046,ui,'700');
+  c.fillText(hd,pw/2-m,Y(bandH*.52));
+  c.fillStyle='#e0273a';c.fillRect(-pw/2,Y(bandH),pw,pw*.014);
+  // photograph
+  const px0=-pw/2+m,py0=Y(pw*.16),phW=pw-2*m,phH=pw*1.0,srcH=PHW*(phH/phW);
+  c.drawImage(photo,0,0,PHW,Math.min(PHH,srcH),px0,py0,phW,phH);
+  c.strokeStyle='rgba(20,18,14,.22)';c.lineWidth=1.5;c.strokeRect(px0,py0,phW,phH);
+  // captions
+  c.textAlign='center';c.fillStyle='#123c2e';
+  const l1='১৬ ডিসেম্বর ১৯৭১ — পতাকা উঠেছিল, মাথা উঁচু হয়েছিল।';
+  fitFont(c,l1,pw-2*m,pw*.045,serif,'700');c.fillText(l1,0,Y(pw*.16+phH+pw*.075));
+  c.fillStyle='#4c5a52';
+  const l2='Uprint-এর সাথে, প্রতিটি স্মৃতি থাকুক চিরসবুজ।';
+  fitFont(c,l2,pw-2*m,pw*.037,ui,'600');c.fillText(l2,0,Y(pw*.16+phH+pw*.135));
+  // footer
+  const fy2=Y(fullH-pw*.045);
+  c.textAlign='left';c.font='italic 800 '+Math.round(pw*.045)+'px Kanit, sans-serif';c.fillStyle='#e07b00';
+  c.fillText('UPRINT',-pw/2+m,fy2);
+  c.textAlign='right';c.fillStyle='#6b7a70';
+  const ft='uprintbd.com • A4 ২১০×২৯৭ মিমি';fitFont(c,ft,pw*.5,pw*.03,ui,'600');c.fillText(ft,pw/2-m,fy2);
+  c.fillStyle='#006a4e';c.fillRect(-pw*.06,fy2-pw*.004,pw*.075,pw*.008);
+  c.fillStyle='#e0273a';c.fillRect(pw*.015,fy2-pw*.004,pw*.035,pw*.008);
+  c.fillStyle='#f7941d';c.fillRect(pw*.05,fy2-pw*.004,pw*.012,pw*.008);
+  // crop marks
+  c.strokeStyle='rgba(28,42,36,.3)';c.lineWidth=1;
+  const cm=pw*.02,cmo=pw*.022;
+  [[-pw/2+cmo,Y(cmo),1,1],[pw/2-cmo,Y(cmo),-1,1]].forEach(k=>{
+    c.beginPath();c.moveTo(k[0],k[1]);c.lineTo(k[0]+cm*k[2],k[1]);c.moveTo(k[0],k[1]);c.lineTo(k[0],k[1]+cm*k[3]);c.stroke();});
+  if(visH>=fullH-.5){[[-pw/2+cmo,Y(fullH-cmo),1,-1],[pw/2-cmo,Y(fullH-cmo),-1,-1]].forEach(k=>{
+    c.beginPath();c.moveTo(k[0],k[1]);c.lineTo(k[0]+cm*k[2],k[1]);c.moveTo(k[0],k[1]);c.lineTo(k[0],k[1]+cm*k[3]);c.stroke();});}
+  c.restore();
+  // paper edge shading + fresh-ink glow at the slot
+  g=c.createLinearGradient(-pw/2,0,-pw/2+7,0);g.addColorStop(0,'rgba(0,0,0,.08)');g.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=g;c.fillRect(-pw/2,-visH,7,visH);
+  g=c.createLinearGradient(pw/2-7,0,pw/2,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.08)');
+  c.fillStyle=g;c.fillRect(pw/2-7,-visH,7,visH);
+  if(glow){g=c.createLinearGradient(0,-18,0,0);g.addColorStop(0,'rgba(247,148,29,0)');g.addColorStop(1,'rgba(247,148,29,.28)');
+    c.fillStyle=g;c.fillRect(-pw/2,-18,pw,18);}
+  c.restore();
+}
+
+/* ---------------- world ---------------- */
+function newWorld(V){return{phase:'intro',t:0,p:0,step:0,headPh:0,lastSign:1,fast:false,burst:false,
+  shake:0,sunFlash:0,py:V.L.introY,revFrom:null,speed2:false,lastPct:-1};}
+function newParts(){const R=mulberry32(99),birds=[],dust=[];
+  for(let i=0;i<3;i++)birds.push({x:.68+i*.09,y:.26+i*.045,vx:11+R()*8,s:10+R()*4,ph:R()*TAU,fl:6+R()*2,burst:false});
+  for(let i=0;i<14;i++)dust.push({x:R(),y:R(),v:6+R()*10,s:1+R()*2,ph:R()*TAU,gold:R()<.4});
+  return{birds,dust,confetti:[]};}
+function spawnConfetti(P,x,y,n,V){
+  const cols=['#006a4e','#f42a41','#ffffff','#f7941d','#0a8f5f','#ffd166'],R=Math.random;
+  for(let i=0;i<n;i++){if(P.confetti.length>240)break;
+    const a=-Math.PI/2+(R()-.5)*1.9,sp=V.H*(.3+R()*.48);
+    P.confetti.push({x:x+(R()-.5)*60,y:y+(R()-.5)*20,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+      rot:R()*TAU,vr:(R()-.5)*12,w:5+R()*7,h:8+R()*9,col:cols[(R()*cols.length)|0],flag:R()<.14,life:2.2+R()*1.1,t:0});}
+}
+function poseOf(w,V){const L=V.L;
+  if(w.phase==='reveal'&&w.revFrom){const k=eio(clamp(w.t/1.7,0,1));
+    return{x:lerp(w.revFrom.x,L.fit.cx,k),yB:lerp(w.revFrom.yB,L.fit.yB,k),s:lerp(w.revFrom.s,L.fit.s,k),r:lerp(0,-.035,k)};}
+  return{x:L.fit.cx,yB:L.fit.yB,s:L.fit.s,r:-.035};}
+function stepWorld(w,P,V,dt,fx){
+  const L=V.L;w.t+=dt;
+  for(let i=P.birds.length-1;i>=0;i--){const b=P.birds[i];b.x+=b.vx/V.W*dt;
+    if(b.burst){if(b.x>1.08)P.birds.splice(i,1);}else if(b.x>1.06)b.x=-.06;}
+  P.dust.forEach(d=>{d.y-=d.v*dt/V.H;if(d.y<-.02)d.y=1.02;});
+  const grav=V.H*1.05;
+  for(let i=P.confetti.length-1;i>=0;i--){const p=P.confetti[i];p.t+=dt;p.vy+=grav*dt;p.vx*=.995;
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+    if(p.t>p.life||p.y>V.H+40)P.confetti.splice(i,1);}
+  w.shake=Math.max(0,w.shake-dt*2.2);w.sunFlash=Math.max(0,w.sunFlash-dt*.55);
+  if(w.phase==='printing'){
+    const sp=w.fast?10:(w.speed2?2:1);
+    w.p=clamp(w.p+dt*sp/PRINT_DUR,0,1);
+    const step=Math.floor(w.p*STEPS);
+    if(step>w.step){w.step=step;if(fx)fx.tick(step);}
+    w.headPh+=dt*3.1*sp;
+    const sign=Math.cos(w.headPh*TAU)>=0?1:-1;
+    if(sign!==w.lastSign){w.lastSign=sign;if(fx)fx.buzz();}
+    if(w.p>=1){w.phase='reveal';w.t=0;w.shake=reduce?0:.6;
+      w.revFrom={x:L.px,yB:L.slotY,s:1,r:0};
+      if(fx){fx.tear();fx.phase('reveal');}}
+  }else if(w.phase==='reveal'){
+    if(w.t>=1.15&&!w.burst){w.burst=true;w.sunFlash=.4;
+      const po=poseOf(w,V);
+      spawnConfetti(P,po.x-L.paperW*po.s*.4,po.yB-L.paperH*po.s*.85,reduce?40:85,V);
+      spawnConfetti(P,po.x+L.paperW*po.s*.4,po.yB-L.paperH*po.s*.85,reduce?40:85,V);
+      const R=Math.random;for(let i=0;i<6;i++)P.birds.push({x:-.06-i*.04,y:.16+R()*.24,vx:150+R()*90,s:8+R()*5,ph:R()*TAU,fl:10+R()*3,burst:true});
+      if(fx)fx.burst();}
+    if(w.t>=REVEAL_DUR){w.phase='finale';w.t=0;if(fx)fx.phase('finale');}
+  }
+  const baseY=w.phase==='intro'?L.introY:L.printY;
+  w.py+=(baseY-w.py)*Math.min(1,dt*5);
+}
+function drawBird(c,b,V,now){
+  const x=b.x*V.W,y=b.y*V.H,s=b.s,a=Math.sin(now*.001*b.fl+b.ph)*.75;
+  c.strokeStyle='rgba(34,48,40,.8)';c.lineWidth=Math.max(1.4,s*.16);c.lineCap='round';
+  c.beginPath();c.moveTo(x-s,y);c.quadraticCurveTo(x-s*.45,y-s*a,x,y);c.quadraticCurveTo(x+s*.45,y-s*a,x+s,y);c.stroke();
+}
+function drawBranded(c,V,w){
+  const W=V.W,H=V.H,ui='"Hind Siliguri","Noto Sans Bengali",sans-serif',serif='"Noto Serif Bengali",serif';
+  c.save();c.textBaseline='middle';
+  c.fillStyle='#f7941d';rr(c,26,26,40,26,6);c.fill();
+  c.fillStyle='#fff';c.fillRect(33,32,20,4);c.fillRect(33,40,14,3);
+  c.font='italic 800 34px Kanit, sans-serif';c.fillStyle='#e07b00';c.textAlign='left';c.fillText('UPRINT',78,42);
+  c.font='600 15px '+ui;c.fillStyle='#0e4634';c.fillText('uprintbd.com',80,66);
+  c.save();c.translate(W-26,30);c.rotate(-.03);
+  c.fillStyle='#006a4e';rr(c,-216,-8,216,34,6);c.fill();
+  c.fillStyle='#c81e30';rr(c,-204,24,204,30,6);c.fill();
+  c.fillStyle='#fff';c.textAlign='center';
+  c.font='900 21px '+serif;c.fillText('১৬ ডিসেম্বর',-108,10);
+  c.font='700 15px '+ui;c.fillText('মহান বিজয় দিবস',-102,40);
+  c.restore();
+  if(w.phase==='printing'||w.phase==='reveal'){
+    const pct=w.phase==='reveal'?1:w.p;
+    c.fillStyle='rgba(253,250,242,.92)';rr(c,28,H-118,W-56,64,14);c.fill();
+    c.strokeStyle='#d9d2bf';c.lineWidth=1.5;c.stroke();
+    c.textAlign='left';c.font='700 23px '+ui;c.fillStyle='#04382a';
+    c.fillText(w.phase==='reveal'?'✓ প্রিন্ট সম্পন্ন!':'১৯৭১ থেকে স্মৃতি ছাপা হচ্ছে…',48,H-95);
+    c.textAlign='right';c.font='italic 800 27px Kanit, sans-serif';c.fillStyle='#c81e30';
+    c.fillText(bn(Math.round(pct*100))+'%',W-48,H-95);
+    c.fillStyle='#e9e2cf';rr(c,48,H-74,W-96,9,5);c.fill();
+    const g=c.createLinearGradient(48,0,W-48,0);g.addColorStop(0,'#006a4e');g.addColorStop(.6,'#0a8f5f');g.addColorStop(1,'#e0273a');
+    c.fillStyle=g;rr(c,48,H-74,Math.max(9,(W-96)*pct),9,5);c.fill();
+  }else if(w.phase==='finale'){
+    c.textAlign='center';
+    c.font='900 50px '+serif;c.fillStyle='#006a4e';c.fillText('এই তো সেই সকাল!',W/2,110);
+    c.font='600 21px '+ui;c.fillStyle='#4c5a52';c.fillText('১৬ ডিসেম্বর ১৯৭১ — পতাকা উঠেছিল, মাথা উঁচু হয়েছিল।',W/2,148);
+    c.fillStyle='rgba(253,250,242,.92)';rr(c,W/2-260,H-96,520,52,26);c.fill();
+    c.strokeStyle='#d9d2bf';c.lineWidth=1.5;c.stroke();
+    c.font='700 22px '+ui;c.fillStyle='#04382a';c.fillText('বিজয় কোড: 161971  •  uprintbd.com',W/2,H-70);
+    c.fillStyle='#006a4e';c.fillRect(W/2-110,H-38,140,6);c.fillStyle='#e0273a';c.fillRect(W/2+30,H-38,60,6);c.fillStyle='#f7941d';c.fillRect(W/2+90,H-38,20,6);
+  }
+  c.restore();
+}
+function drawWorld(c,V,w,P,now,branded){
+  const W=V.W,H=V.H,L=V.L,S=V.S;
+  c.fillStyle='#f4f0e6';c.fillRect(0,0,W,H);
+  c.save();
+  if(w.shake>0)c.translate((Math.random()-.5)*w.shake*7,(Math.random()-.5)*w.shake*7);
+  const drx=reduce?0:Math.sin(now*.00012)*5,dry=reduce?0:Math.cos(now*.00009)*4;
+  c.drawImage(S.bg,-S.pad+drx,-S.pad+dry);
+  const sg=.05+.025*Math.sin(now*.0012)+w.sunFlash;
+  let g=c.createRadialGradient(L.sun.x+drx,L.sun.y+dry,L.sun.r*.2,L.sun.x+drx,L.sun.y+dry,L.sun.r*1.8);
+  g.addColorStop(0,'rgba(240,67,78,'+clamp(sg,0,.6)+')');g.addColorStop(1,'rgba(240,67,78,0)');
+  c.fillStyle=g;c.beginPath();c.arc(L.sun.x+drx,L.sun.y+dry,L.sun.r*1.8,0,TAU);c.fill();
+  P.birds.forEach(b=>drawBird(c,b,V,now));
+  P.dust.forEach(d=>{const a=.08+.08*Math.sin(now*.001+d.ph);
+    c.fillStyle=d.gold?'rgba(247,148,29,'+a+')':'rgba(10,125,84,'+a+')';
+    c.beginPath();c.arc(d.x*W+Math.sin(now*.0004+d.ph)*14,d.y*H,d.s,0,TAU);c.fill();});
+  const py=w.py,slotDraw=py+L.ph*.10;
+  c.fillStyle='rgba(8,24,17,.28)';c.beginPath();c.ellipse(L.px,py+L.ph*1.02,L.pw*.55,L.ph*.10,0,0,TAU);c.fill();
+  const jit=w.phase==='printing'&&!reduce?Math.sin(now*.047)*.6:0;
+  c.drawImage(S.printer,L.px-L.pw/2+jit,py);
+  const ledX=L.px-L.pw/2+L.pw*.885+jit,ledY=py+L.ph*.505;
+  let ledCol,ledA;
+  if(w.phase==='printing'){ledCol='247,148,29';ledA=Math.sin(now*.028)>0?1:.25;}
+  else if(w.phase==='intro'){ledCol='31,157,85';ledA=.45+.4*Math.sin(now*.002);}
+  else{ledCol='31,157,85';ledA=1;}
+  c.fillStyle='rgba('+ledCol+','+ledA+')';c.shadowColor='rgba('+ledCol+',.9)';c.shadowBlur=9;
+  c.beginPath();c.arc(ledX,ledY,Math.max(2.5,L.pw*.008),0,TAU);c.fill();c.shadowBlur=0;
+  if(w.phase==='printing'){
+    // contact shadow where the sheet leaves the machine
+    g=c.createLinearGradient(0,slotDraw-24,0,slotDraw+2);
+    g.addColorStop(0,'rgba(6,16,11,0)');g.addColorStop(1,'rgba(6,16,11,.34)');
+    c.fillStyle=g;c.fillRect(L.px-L.paperW/2-12,slotDraw-24,L.paperW+24,26);
+    // print head travelling inside the slot
+    const hx=L.slotX0+L.slotW*(.5+.42*Math.sin(w.headPh*TAU));
+    c.fillStyle='rgba(247,148,29,.95)';c.shadowColor='#f7941d';c.shadowBlur=14;
+    rr(c,hx-L.pw*.045,slotDraw-2,L.pw*.09,4,2);c.fill();c.shadowBlur=0;
+    // the sheet itself, feeding upward out of the slot
+    drawPage(c,L.paperW,L.px,slotDraw+2,1,0,w.step/STEPS*L.paperH,true);
+    // front lip of the slot drawn over the sheet so it reads as exiting the machine
+    c.fillStyle='#05070a';rr(c,L.slotX0,slotDraw+2,L.slotW,5,2);c.fill();
+    c.fillStyle='rgba(255,255,255,.10)';c.fillRect(L.slotX0,slotDraw+2,L.slotW,1);
+  }else if(w.phase==='reveal'){
+    const po=poseOf(w,V);drawPage(c,L.paperW,po.x,po.yB,po.s,po.r,L.paperH,false);
+  }else if(w.phase==='finale'){
+    const bob=reduce?0:Math.sin(now*.0012)*5,r2=reduce?0:Math.sin(now*.0009)*.008;
+    drawPage(c,L.paperW,L.fit.cx,L.fit.yB+bob,L.fit.s,-.035+r2,L.paperH,false);
+  }
+  P.confetti.forEach(p=>{const a=clamp((p.life-p.t)/.5,0,1);
+    c.save();c.translate(p.x,p.y);c.rotate(p.rot);c.globalAlpha=a;
+    c.fillStyle=p.flag?'#006a4e':p.col;c.fillRect(-p.w/2,-p.h/2,p.w,p.h*(.4+.6*Math.abs(Math.sin(p.rot*2))));
+    if(p.flag){c.fillStyle='#f42a41';c.beginPath();c.arc(-p.w*.05,0,p.h*.18,0,TAU);c.fill();}
+    c.restore();});
+  c.globalAlpha=1;
+  c.restore();
+  if(S.pat){c.save();c.globalAlpha=.06;c.globalCompositeOperation='overlay';
+    c.translate((Math.random()*160)|0,(Math.random()*160)|0);c.fillStyle=S.pat;
+    c.fillRect(-160,-160,W+320,H+320);c.restore();}
+  if(w.phase==='printing'||w.phase==='reveal'){
+    g=c.createLinearGradient(0,0,0,H*.12);g.addColorStop(0,'rgba(6,20,14,.14)');g.addColorStop(1,'rgba(6,20,14,0)');
+    c.fillStyle=g;c.fillRect(0,0,W,H*.12);
+    g=c.createLinearGradient(0,H*.88,0,H);g.addColorStop(0,'rgba(6,20,14,0)');g.addColorStop(1,'rgba(6,20,14,.14)');
+    c.fillStyle=g;c.fillRect(0,H*.88,W,H*.12);}
+  c.drawImage(S.vig,0,0);
+  if(branded)drawBranded(c,V,w);
+}
+
+/* ---------------- live controller ---------------- */
+let LV=null,W_=null,P_=null,uiState='intro';
+const OTP={val:'',busy:false,attempts:0};
+const timers=[];
+function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id;}
+function clearTimers(){while(timers.length)clearTimeout(timers.pop());}
+function layoutLive(){
+  const W=cv.clientWidth||innerWidth,H=cv.clientHeight||innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=true;
+  const L=computeLayout(W,H);
+  LV={W,H,L,S:buildSprites(ctx,W,H,L)};
+  if(!W_){W_=newWorld(LV);P_=newParts();}
+  document.documentElement.style.setProperty('--stageW',L.stageW+'px');
+  document.documentElement.style.setProperty('--reserve',(H-L.introY+24)+'px');
+}
+function setSec(el,show){el.classList.toggle('sec-hide',!show);el.setAttribute('aria-hidden',String(!show));
+  try{el.toggleAttribute('inert',!show);}catch(e){}
+  el.querySelectorAll('button,input,a,select').forEach(n=>{n.tabIndex=show?0:-1;});}
+function setState(name){uiState=name;document.body.dataset.state=name;
+  setSec(introWrap,name==='intro');setSec(hudWrap,name==='printing'||name==='reveal');setSec(finWrap,name==='finale');
+  if(name==='finale')updateVideoBtn();}
+function setStatus(msg,cls){otpStatus.textContent=msg;otpStatus.className='status'+(cls?' '+cls:'');}
+function renderOtp(){
+  for(let i=0;i<6;i++){const b=boxes[i],ch=OTP.val[i];
+    b.textContent=ch?bn(ch):'';b.style.transitionDelay='0ms';
+    b.classList.toggle('filled',!!ch);b.classList.toggle('active',i===OTP.val.length&&!OTP.busy);
+    if(!OTP.busy){b.classList.remove('bad');b.classList.remove('ok');}}
+  otpInput.value=OTP.val;unlockBtn.disabled=OTP.val.length!==6||OTP.busy;}
+function maybeValidate(){if(OTP.val.length===6&&!OTP.busy)later(validate,140);}
+function validate(){
+  if(OTP.busy||OTP.val.length!==6)return;OTP.busy=true;
+  if(OTP.val===CODE){
+    boxes.forEach((b,i)=>{b.style.transitionDelay=(i*60)+'ms';b.classList.add('ok');b.classList.remove('active');});
+    setStatus('✓ কোড মিলে গেছে! প্রিন্টার চালু হচ্ছে…','ok');sUnlock();
+    later(()=>otpCard.classList.add('launch'),380);later(startPrint,950);
+  }else{
+    OTP.attempts++;sErr();otpCard.classList.add('shake');
+    boxes.forEach(b=>{b.classList.add('bad');b.classList.remove('active');});
+    setStatus(OTP.attempts>=2?'✕ ভুল কোড — ইঙ্গিত: ১৬ + ১৯৭১ = 161971':'✕ ভুল কোড! আবার চেষ্টা করুন।','err');
+    later(()=>{otpCard.classList.remove('shake');OTP.val='';OTP.busy=false;renderOtp();if(finePtr)otpInput.focus({preventScroll:true});},680);
+  }}
+function resetPrint(){W_.p=0;W_.step=0;W_.headPh=0;W_.fast=false;W_.burst=false;W_.lastPct=-1;W_.lastSign=1;
+  W_.phase='printing';W_.t=0;W_.revFrom=null;W_.py=LV.L.introY;P_.confetti.length=0;skipBtn.style.opacity=1;}
+function startPrint(){clearTimers();whirStop();resetPrint();
+  hudStatus.textContent='১৯৭১ থেকে স্মৃতি ছাপা হচ্ছে…';hudPct.textContent='০%';hudFill.style.width='0%';
+  hudMeta.textContent='লাইন ০০০/'+bn(STEPS)+' • A4 ২১০×২৯৭ মিমি • ৬০০ DPI';
+  setState('printing');sPower();whirStart();}
+function backToIntro(){clearTimers();whirStop();if(RT.active)rtStop(true);
+  W_.phase='intro';W_.t=0;W_.p=0;W_.step=0;W_.burst=false;W_.revFrom=null;P_.confetti.length=0;
+  OTP.val='';OTP.busy=false;OTP.attempts=0;otpCard.classList.remove('launch','shake');setStatus('');renderOtp();setState('intro');}
+const FX={tick:sTick,buzz:sBuzz,
+  tear(){whirStop();sTear();},
+  burst(){sBurst();},
+  phase(name){setState(name);
+    if(name==='reveal'){hudStatus.textContent='✓ প্রিন্ট সম্পন্ন!';hudPct.textContent='১০০%';hudFill.style.width='100%';}
+    if(name==='finale'&&RT.active)later(()=>rtStop(false),2500);}};
+
+/* ---------------- toast ---------------- */
+function toast(msg,warn,act){
+  if(typeof warn==='object'){act=warn;warn=false;}
+  while(toastWrap.children.length>=3)toastWrap.firstChild.remove();
+  const t=document.createElement('div');t.className='toast'+(warn?' warn':'');
+  const s=document.createElement('span');s.textContent=msg;t.appendChild(s);
+  if(act){const b=document.createElement('button');b.type='button';b.className='tAct';b.textContent=act.label;
+    b.addEventListener('click',()=>{act.fn();t.remove();});t.appendChild(b);}
+  toastWrap.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320);},act?6000:3200);}
+
+/* ---------------- downloads ---------------- */
+let lastVideo=null;
+function fmtSize(b){return b>1048576?bn((b/1048576).toFixed(1))+' MB':bn(Math.max(1,Math.round(b/1024)))+' KB';}
+function triggerDownload(url,name){const a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();}
+function downloadVideo(){if(!lastVideo)return;triggerDownload(lastVideo.url,'uprint-bijoy-1971.'+lastVideo.ext);}
+function updateVideoBtn(){
+  if(lastVideo){videoLabel.textContent='ভিডিও নামান';videoSize.textContent=fmtSize(lastVideo.size);
+    vidHint.textContent='ভিডিও প্রস্তুত ✓ — আবার চাইলে «আবার প্রিন্ট» দিয়ে নতুন করে বানান';}
+  else{videoLabel.textContent='ভিডিও নামান';videoSize.textContent='';
+    vidHint.textContent='ভিডিও তৈরি হতে ১০–৩০ সেকেন্ড লাগতে পারে • শেয়ার-রেডি ফাইল';}}
+function exportPNG(){
+  try{
+    const W=1240,H=Math.round(W*A4),cn=document.createElement('canvas');cn.width=W;cn.height=H;
+    const x=cn.getContext('2d');
+    x.fillStyle='#fdfcf8';x.fillRect(0,0,W,H);
+    drawPage(x,W,W/2,H,1,0,H,false);
+    cn.toBlob(b=>{if(!b){toast('ছবি তৈরি করা গেল না',true);return;}
+      const u=URL.createObjectURL(b);triggerDownload(u,'uprint-bijoy-1971-a4.png');
+      setTimeout(()=>URL.revokeObjectURL(u),4000);toast('🖼 A4 ছবি ডাউনলোড হয়েছে');},'image/png');
+  }catch(e){toast('ছবি তৈরি করা গেল না',true);}}
+
+/* ---------------- WebM muxer ---------------- */
+function cat(arr){let n=0;for(const a of arr)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arr){o.set(a,p);p+=a.length;}return o;}
+const idb=(...b)=>new Uint8Array(b);
+function eSize(n){const o=new Uint8Array(8);o[0]=1;for(let i=7;i>=1;i--){o[i]=n%256;n=Math.floor(n/256);}return o;}
+function eEl(i,p){return cat([i,eSize(p.length),p]);}
+function eUint(n){const a=[];do{a.unshift(n%256);n=Math.floor(n/256);}while(n>0);return new Uint8Array(a);}
+function eF64(n){const b=new ArrayBuffer(8);new DataView(b).setFloat64(0,n);return new Uint8Array(b);}
+const eStr=s=>new TextEncoder().encode(s);
+const eU=(i,n)=>eEl(i,eUint(n)),eF=(i,n)=>eEl(i,eF64(n)),eS=(i,s)=>eEl(i,eStr(s));
+function opusHead(){const b=new Uint8Array(19);b.set(eStr('OpusHead'),0);b[8]=1;b[9]=2;
+  const dv=new DataView(b.buffer);dv.setUint16(10,312,true);dv.setUint32(12,48000,true);dv.setInt16(16,0,true);b[18]=0;return b;}
+function muxWebM(vChunks,aChunks,W,H,codecId,durMs){
+  const header=eEl(idb(0x1A,0x45,0xDF,0xA3),cat([
+    eU(idb(0x42,0x86),1),eU(idb(0x42,0xF7),1),eU(idb(0x42,0xF2),4),eU(idb(0x42,0xF3),8),
+    eS(idb(0x42,0x82),'webm'),eU(idb(0x42,0x87),2),eU(idb(0x42,0x85),2)]));
+  const info=eEl(idb(0x15,0x49,0xA9,0x66),cat([
+    eU(idb(0x2A,0xD7,0xB1),1000000),eF(idb(0x44,0x89),durMs),
+    eS(idb(0x4D,0x80),'Uprint'),eS(idb(0x57,0x41),'Uprint Bijoy 1971')]));
+  const vTrack=eEl(idb(0xAE),cat([
+    eU(idb(0xD7),1),eU(idb(0x73,0xC5),1),eU(idb(0x83),1),eS(idb(0x86),codecId),
+    eU(idb(0x23,0xE3,0x83),33333333),
+    eEl(idb(0xE0),cat([eU(idb(0xB0),W),eU(idb(0xBA),H)]))]));
+  const tracksArr=[vTrack];
+  if(aChunks.length)tracksArr.push(eEl(idb(0xAE),cat([
+    eU(idb(0xD7),2),eU(idb(0x73,0xC5),2),eU(idb(0x83),2),eS(idb(0x86),'A_OPUS'),
+    eEl(idb(0x63,0xA2),opusHead()),eU(idb(0x56,0xAA),6500000),
+    eEl(idb(0xE1),cat([eF(idb(0xB5),48000),eU(idb(0x9F),2)]))])));
+  const tracks=eEl(idb(0x16,0x54,0xAE,0x6B),cat(tracksArr));
+  const ev=[];
+  vChunks.forEach(c=>ev.push({t:c.t,tr:1,key:c.key,d:c.d}));
+  aChunks.forEach(c=>ev.push({t:c.t,tr:2,key:true,d:c.d}));
+  ev.sort((a,b)=>a.t-b.t);
+  const clusters=[];let cur=[],curT=0;
+  const flush=()=>{if(cur.length)clusters.push(eEl(idb(0x1F,0x43,0xB6,0x75),cat([eU(idb(0xE7),Math.round(curT)),...cur])));cur=[];};
+  for(const e of ev){
+    if(cur.length&&e.t-curT>=1000){flush();curT=e.t;}
+    if(!cur.length)curT=e.t;
+    const rel=clamp(Math.round(e.t-curT),-32768,32767);
+    const h=new Uint8Array(4);h[0]=0x80+e.tr;h[1]=(rel>>8)&255;h[2]=rel&255;h[3]=e.key?0x80:0;
+    cur.push(eEl(idb(0xA3),cat([h,e.d])));}
+  flush();
+  const seg=cat([idb(0x18,0x53,0x80,0x67),new Uint8Array([1,255,255,255,255,255,255,255]),info,tracks,...clusters]);
+  return new Blob([header,seg],{type:'video/webm'});}
+
+/* ---------------- export pipeline ---------------- */
+const EXP={running:false,cancel:false,mode:null};
+const RT={active:false,rec:null,stream:null,cancel:false,stopTimer:null};
+function expShow(){expCard.classList.remove('done');expTitle.textContent='ভিডিও এক্সপোর্ট';
+  expQ.disabled=true;expFill.style.width='0%';expPct.textContent='০%';expMeta.textContent='ফ্রেম ০/৬০০';
+  expStageTxt.textContent='প্রস্তুত হচ্ছে…';expNote.textContent='পুরো প্রিন্ট-অ্যানিমেশন নতুন করে রেন্ডার হচ্ছে — ট্যাব খোলা রাখুন।';
+  setSec(expWrap,true);}
+function expHide(){setSec(expWrap,false);EXP.running=false;EXP.mode=null;}
+function expProgress(frac,stage,meta){expFill.style.width=(frac*100).toFixed(1)+'%';
+  expPct.textContent=bn(Math.round(frac*100))+'%';if(stage)expStageTxt.textContent=stage;if(meta)expMeta.textContent=meta;}
+function expFinish(blob,ext){
+  if(lastVideo)URL.revokeObjectURL(lastVideo.url);
+  lastVideo={blob,url:URL.createObjectURL(blob),ext,size:blob.size};
+  updateVideoBtn();
+  expCard.classList.add('done');expTitle.textContent='✓ ভিডিও প্রস্তুত!';
+  expDlTxt.textContent='ভিডিও নামান · '+fmtSize(blob.size);
+  expQ.disabled=false;
+  triggerDownload(lastVideo.url,'uprint-bijoy-1971.'+ext);
+  toast('🎬 ভিডিও প্রস্তুত — '+fmtSize(blob.size),{label:'নামান',fn:downloadVideo});}
+function scheduleOfflineAudio(oc){
+  const out=oc.destination,buf=mkNoise(oc);
+  powerAt(oc,out,buf,.02);whirAt(oc,out,0,PRINT_DUR);
+  for(let k=1;k<=STEPS;k++)noiseAt(oc,out,buf,k*PRINT_DUR/STEPS,.014,{f:k%2?3000:2400,g:.045});
+  let last=-1;for(let n=0;;n++){const t=(.25+.5*n)/3.1;if(t>=PRINT_DUR)break;
+    if(t-last>=.26){last=t;toneAt(oc,out,t,132,.06,{type:'square',g:.032,r:.04});noiseAt(oc,out,buf,t,.05,{ft:'bandpass',f:900,g:.03});}}
+  tearAt(oc,out,buf,PRINT_DUR);
+  const bAt=PRINT_DUR+1.15;popAt(oc,out,buf,bAt);melodyAt(oc,out,bAt);}
+async function encodeAudio(){
+  if(typeof AudioEncoder==='undefined'||typeof AudioData==='undefined'||typeof OfflineAudioContext==='undefined')return[];
+  let sup=false;try{sup=(await AudioEncoder.isConfigSupported({codec:'opus',sampleRate:48000,numberOfChannels:2,bitrate:128000})).supported;}catch(e){}
+  if(!sup)return[];
+  const oc=new OfflineAudioContext(2,48000*EXP_TOTAL,48000);scheduleOfflineAudio(oc);
+  const buf=await oc.startRendering();
+  const chunks=[];let err=null;
+  const enc=new AudioEncoder({output:c=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);
+      chunks.push({t:c.timestamp/1000,d});},error:e=>{err=e;}});
+  enc.configure({codec:'opus',sampleRate:48000,numberOfChannels:2,bitrate:128000});
+  const L=buf.getChannelData(0),R=buf.getChannelData(1),N=buf.length;
+  for(let off=0;off<N;off+=960){
+    if(EXP.cancel||err)break;
+    const n=Math.min(960,N-off),data=new Float32Array(n*2);
+    data.set(L.subarray(off,off+n),0);data.set(R.subarray(off,off+n),n);
+    const ad=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,timestamp:Math.round(off/48000*1e6),data});
+    enc.encode(ad);ad.close();
+    if(enc.encodeQueueSize>8)await sleep(4);}
+  if(EXP.cancel||err){try{enc.close();}catch(e){}return[];}
+  await enc.flush();enc.close();return chunks;}
+async function exportWebCodecs(){
+  EXP.mode='webcodecs';
+  const q=expQ.value==='720'?{w:720,h:900,br:3e6}:{w:1080,h:1350,br:5e6};
+  const N=EXP_TOTAL*EXP_FPS;
+  let cfg=null,codecId='V_VP9';
+  for(const c of['vp09.00.40.08','vp8']){
+    try{const s=await VideoEncoder.isConfigSupported({codec:c,width:q.w,height:q.h,bitrate:q.br,framerate:EXP_FPS});
+      if(s.supported){cfg={codec:c,width:q.w,height:q.h,bitrate:q.br,framerate:EXP_FPS,latencyMode:'realtime'};
+        codecId=c.indexOf('vp09')===0?'V_VP9':'V_VP8';break;}}catch(e){}}
+  if(!cfg)throw new Error('nocodec');
+  const xc=document.createElement('canvas');xc.width=q.w;xc.height=q.h;
+  const xctx=xc.getContext('2d',{alpha:false});
+  const L=computeLayout(q.w,q.h),V={W:q.w,H:q.h,L,S:buildSprites(xctx,q.w,q.h,L)};
+  const w=newWorld(V);w.phase='printing';w.py=L.printY;const P=newParts();
+  const vChunks=[];let encErr=null;
+  const enc=new VideoEncoder({output:c=>{const d=new Uint8Array(c.byteLength);c.copyTo(d);
+      vChunks.push({t:c.timestamp/1000,key:c.type==='key',d});},error:e=>{encErr=e;}});
+  enc.configure(cfg);
+  expProgress(0,'রেন্ডার ও এনকোড হচ্ছে…','ফ্রেম ০/'+bn(N)+' • '+bn(q.w)+'×'+bn(q.h));
+  for(let i=0;i<N;i++){
+    if(EXP.cancel){try{enc.close();}catch(e){}throw{cancelled:true};}
+    if(encErr){try{enc.close();}catch(e){}throw encErr;}
+    stepWorld(w,P,V,1/EXP_FPS,null);
+    drawWorld(xctx,V,w,P,i*1000/EXP_FPS,true);
+    const vf=new VideoFrame(xc,{timestamp:Math.round(i*1e6/EXP_FPS),duration:Math.round(1e6/EXP_FPS)});
+    enc.encode(vf,{keyFrame:i%60===0});vf.close();
+    if(i%6===0){expProgress(i/N*.72,null,'ফ্রেম '+bn(i)+'/'+bn(N)+' • '+bn(q.w)+'×'+bn(q.h));await sleep(0);}
+    while(enc.encodeQueueSize>6){await sleep(8);if(EXP.cancel){try{enc.close();}catch(e){}throw{cancelled:true};}}
+  }
+  expProgress(.74,'এনকোড সম্পন্ন হচ্ছে…');
+  await enc.flush();enc.close();
+  if(EXP.cancel)throw{cancelled:true};
+  expProgress(.78,'সাউন্ডট্র্যাক তৈরি হচ্ছে…');
+  const aChunks=await encodeAudio();
+  if(EXP.cancel)throw{cancelled:true};
+  expProgress(.92,'ফাইল তৈরি হচ্ছে…');
+  await sleep(30);
+  const blob=muxWebM(vChunks,aChunks,q.w,q.h,codecId,EXP_TOTAL*1000);
+  if(blob.size<4000)throw new Error('empty');
+  expProgress(1,'সম্পন্ন!');
+  expFinish(blob,'webm');}
+function rtStop(cancel){
+  if(!RT.active)return;RT.active=false;
+  if(RT.stopTimer){clearTimeout(RT.stopTimer);RT.stopTimer=null;}
+  if(cancel)RT.cancel=true;
+  if(RT.rec&&RT.rec.state!=='inactive'){try{RT.rec.stop();}catch(e){}}
+  if(RT.stream){try{RT.stream.getVideoTracks().forEach(t=>t.stop());}catch(e){}}
+  RT.stream=null;RT.rec=null;whirStop();
+  if(cancel){expHide();toast('এক্সপোর্ট বাতিল হয়েছে',true);}}
+function exportRealtime(){
+  EXP.mode='realtime';
+  return new Promise((resolve,reject)=>{
+    let stream,mime='';
+    try{
+      stream=cv.captureStream(30);
+      if(A.ctx){try{const d=A.ctx.createMediaStreamDestination();A.master.connect(d);
+        d.stream.getAudioTracks().forEach(t=>stream.addTrack(t));}catch(e){}}
+      for(const m of['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']){
+        try{if(MediaRecorder.isTypeSupported(m)){mime=m;break;}}catch(e){}}
+      const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:4e6}:{videoBitsPerSecond:4e6});
+      const chunks=[];RT.cancel=false;
+      rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+      rec.onstop=()=>{
+        if(RT.cancel){reject({cancelled:true});return;}
+        const type=rec.mimeType||mime||'video/webm';
+        const blob=new Blob(chunks,{type});
+        if(blob.size<4000){reject(new Error('empty'));return;}
+        expProgress(1,'সম্পন্ন!');
+        expFinish(blob,type.indexOf('mp4')>-1?'mp4':'webm');resolve();};
+      rec.onerror=()=>{RT.active=false;reject(new Error('rec'));};
+      rec.start(400);
+      RT.rec=rec;RT.stream=stream;RT.active=true;
+      expStageTxt.textContent='রিয়েল-টাইম রেকর্ড হচ্ছে…';
+      expNote.textContent='পর্দায় প্রিন্ট-অ্যানিমেশন চলছে এবং রেকর্ড হচ্ছে (~২০ সেকেন্ড)। ট্যাব খোলা রাখুন।';
+      startPrint();
+    }catch(e){reject(e);}
+  });}
+async function startExport(){
+  if(EXP.running)return;
+  aInit();aResume();
+  EXP.running=true;EXP.cancel=false;expShow();
+  expQ.value=innerWidth<700?'720':'1080';expQ.disabled=true;
+  try{
+    const wc=typeof VideoEncoder!=='undefined'&&typeof VideoFrame!=='undefined';
+    if(wc){
+      try{await exportWebCodecs();}
+      catch(e){
+        if(e&&e.cancelled)throw e;
+        if(typeof MediaRecorder!=='undefined'&&typeof cv.captureStream==='function'){
+          expProgress(0,'ফলব্যাক রেকর্ডার শুরু হচ্ছে…');await exportRealtime();}
+        else throw e;}
+    }else if(typeof MediaRecorder!=='undefined'&&typeof cv.captureStream==='function'){
+      await exportRealtime();
+    }else throw new Error('unsupported');
+  }catch(e){
+    if(e&&e.cancelled){expHide();toast('এক্সপোর্ট বাতিল হয়েছে',true);}
+    else{
+      expCard.classList.add('done');expTitle.textContent='ভিডিও তৈরি করা গেল না';
+      expDlTxt.textContent='ছবি নামান (বিকল্প)';expDl.dataset.fallback='1';
+      toast('এই ব্রাউজারে ভিডিও এক্সপোর্ট সমর্থিত নয় — Chrome/Edge ব্যবহার করুন',true);
+    }
+  }finally{EXP.running=false;}}
+function cancelExport(){
+  if(!EXP.running){expHide();return;}
+  if(EXP.mode==='realtime')rtStop(true);
+  else EXP.cancel=true;}
+
+/* ---------------- events ---------------- */
+otpBoxes.addEventListener('click',()=>{aInit();aResume();otpInput.focus({preventScroll:true});});
+otpInput.addEventListener('input',()=>{if(OTP.busy)return;
+  OTP.val=bnToLatin(otpInput.value).replace(/\D/g,'').slice(0,6);renderOtp();maybeValidate();});
+document.addEventListener('keydown',e=>{
+  aInit();aResume();
+  if(EXP.running||uiState!=='intro'||OTP.busy||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Enter'){if(OTP.val.length===6){e.preventDefault();validate();}return;}
+  if(document.activeElement===otpInput)return;
+  const k=bnToLatin(e.key);
+  if(/^[0-9]$/.test(k)){e.preventDefault();if(OTP.val.length<6){OTP.val+=k;sTap(+k);renderOtp();maybeValidate();}}
+  else if(e.key==='Backspace'){e.preventDefault();OTP.val=OTP.val.slice(0,-1);sTap(0);renderOtp();}});
+document.addEventListener('paste',e=>{if(uiState!=='intro'||OTP.busy)return;
+  const t=(e.clipboardData||window.clipboardData).getData('text');if(!t)return;
+  const d=bnToLatin(t).replace(/\D/g,'').slice(0,6);if(!d)return;
+  e.preventDefault();OTP.val=d;renderOtp();maybeValidate();});
+unlockBtn.addEventListener('click',()=>{aInit();aResume();validate();});
+demoBtn.addEventListener('click',()=>{aInit();aResume();if(OTP.busy||uiState!=='intro')return;
+  clearTimers();OTP.val='';renderOtp();
+  CODE.split('').forEach((d,i)=>later(()=>{OTP.val+=d;sTap(+d);renderOtp();if(i===5)later(validate,180);},160*(i+1)));});
+speedBtn.addEventListener('click',()=>{W_.speed2=!W_.speed2;speedBtn.textContent=W_.speed2?'গতি ২×':'গতি ১×';sTap(3);});
+skipBtn.addEventListener('click',()=>{if(uiState==='printing'){W_.fast=true;skipBtn.style.opacity=.4;}});
+replayBtn.addEventListener('click',()=>{aInit();aResume();startPrint();});
+backBtn.addEventListener('click',backToIntro);
+photoBtn.addEventListener('click',exportPNG);
+videoBtn.addEventListener('click',()=>{if(lastVideo)downloadVideo();else startExport();});
+shareBtn.addEventListener('click',async()=>{
+  const text='🇧🇩 মহান বিজয় দিবস — Uprint-এর সাথে স্মৃতি হোক চিরসবুজ। বিজয় কোড: 161971';
+  if(lastVideo&&navigator.canShare){
+    try{const f=new File([lastVideo.blob],'uprint-bijoy-1971.'+lastVideo.ext,{type:lastVideo.blob.type});
+      if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Uprint • বিজয় দিবস',text});return;}}catch(e){if(e&&e.name==='AbortError')return;}}
+  if(navigator.share){try{await navigator.share({title:'Uprint • বিজয় দিবস',text,url:location.href});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(text+' '+location.href);toast('🔗 লিংক কপি হয়েছে');}
+  catch(e){const ta=document.createElement('textarea');ta.value=text+' '+location.href;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('🔗 লিংক কপি হয়েছে');}catch(_){toast('কপি করা গেল না',true);}ta.remove();}});
+soundBtn.addEventListener('click',()=>{aInit();aResume();setMuted(!A.muted);});
+expCancel.addEventListener('click',cancelExport);
+expClose.addEventListener('click',()=>{if(EXP.running)cancelExport();else expHide();});
+expClose2.addEventListener('click',expHide);
+expAgain.addEventListener('click',()=>{expHide();startExport();});
+expDl.addEventListener('click',()=>{if(expDl.dataset.fallback){delete expDl.dataset.fallback;exportPNG();expHide();}else downloadVideo();});
+cv.addEventListener('pointerdown',()=>{aInit();aResume();if(uiState==='intro'&&finePtr)otpInput.focus({preventScroll:true});});
+document.addEventListener('pointerdown',()=>{aInit();aResume();},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!A.ctx)return;
+  if(document.hidden)A.ctx.suspend().catch(()=>{});else A.ctx.resume().catch(()=>{});});
+let resizeQ=false;
+function queueLayout(){if(resizeQ)return;resizeQ=true;requestAnimationFrame(()=>{resizeQ=false;layoutLive();});}
+addEventListener('resize',queueLayout);
+addEventListener('orientationchange',queueLayout);
+if(window.visualViewport)visualViewport.addEventListener('resize',queueLayout);
+
+/* ---------------- main loop ---------------- */
+let lastT=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;
+  if(!LV)return;
+  if(EXP.running&&EXP.mode==='webcodecs')return;
+  stepWorld(W_,P_,LV,dt,FX);
+  drawWorld(ctx,LV,W_,P_,now,false);
+  if(uiState==='printing'){
+    const pct=Math.round(W_.p*100);
+    if(pct!==W_.lastPct){W_.lastPct=pct;hudPct.textContent=bn(pct)+'%';hudFill.style.width=pct+'%';
+      hudMeta.textContent='লাইন '+bn(pad3(W_.step))+'/'+bn(STEPS)+' • A4 ২১০×২৯৭ মিমি • ৬০০ DPI';}
+    if(RT.active)expProgress(W_.p*.9,null,'রেকর্ড • লাইন '+bn(pad3(W_.step))+'/'+bn(STEPS));
+  }else if(RT.active&&(uiState==='reveal'||uiState==='finale'))expProgress(.95,'রেকর্ড সম্পন্ন হচ্ছে…');
+}
+
+/* ---------------- init ---------------- */
+buildPhoto();
+layoutLive();
+renderOtp();
+setSec(hudWrap,false);setSec(finWrap,false);setSec(expWrap,false);setSec(introWrap,true);
+updateVideoBtn();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queueLayout).catch(()=>{});
+requestAnimationFrame(t=>{lastT=t;requestAnimationFrame(frame);});
+})();
+</script>
+</body>
+</html>
