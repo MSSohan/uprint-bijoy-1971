@@ -2,12 +2,12 @@
 
 # 🇧🇩 Uprint • Bijoy 1971
 
-### বিজয়ের দিন — স্মৃতিগুলো হোক অমলিন।
+### বিজয়ের দিন - স্মৃতিগুলো হোক অমলিন।
 
 **Type `161971`. Watch 1971 come out of the printer.**
 
 An interactive Victory Day experience where a forgotten morning feeds out of a printer,
-line by line, on a full-tray **A4** sheet — and you take it home as a **video**.
+line by line, on a full-tray **A4** sheet - and you take it home as a **video**.
 
 [**▶ Live Demo**](https://mssohan.github.io/uprint-bijoy-1971/) ·
 [**Report a bug**](https://github.com/MSSohan/uprint-bijoy-1971/issues) ·
@@ -35,10 +35,10 @@ line by line, on a full-tray **A4** sheet — and you take it home as a **video*
 
 ## কেন `161971`?
 
-> **১৬** — বিজয়ের দিন। **১৯৭১** — বিজয়ের বছর।
+> **১৬** - বিজয়ের দিন। **১৯৭১** - বিজয়ের বছর।
 > দুটো পাশাপাশি বসালেই কোড: **161971**.
 
-The unlock code isn't random. It's the date itself — **16** December, **1971**.
+The unlock code isn't random. It's the date itself - **16** December, **1971**.
 Type it, and the machine wakes up.
 
 ---
@@ -48,7 +48,7 @@ Type it, and the machine wakes up.
 | | |
 | --- | --- |
 | **১ · কোড দিন** | A six-digit keypad. Bengali or English numerals, paste works, `Enter` submits. Wrong code shakes; the hint never lets you stay stuck. |
-| **২ · প্রিন্ট দেখুন** | The printer powers on. The head travels the slot. The A4 sheet feeds out **top-first** in 140 micro-steps — green header, then the 1971 photograph, then the caption. Sound is synthesized live: whir, stepper ticks, paper tear. |
+| **২ · প্রিন্ট দেখুন** | The printer powers on. The head travels the slot. The A4 sheet feeds out **top-first** in 140 micro-steps - green header, then the 1971 photograph, then the caption. Sound is synthesized live: whir, stepper ticks, paper tear. |
 | **৩ · স্মৃতি নিন** | The sheet lifts off the tray into confetti in flag colours. Download the whole sequence as a **WebM video with sound**, or the page as a **print-ready A4 PNG**. Share it straight from the browser. |
 
 **1 file · 0 dependencies · 0 image assets · 0 audio assets · 0 network calls at runtime.**
